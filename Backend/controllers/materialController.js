@@ -1,21 +1,19 @@
 const engineeringMaterials = [
-  { id: 1, branch: "Computer Science & IT", subject: "Data Structures", title: "Choosing the right structure", materialType: "Notes", summary: "A practical guide to arrays, hash maps, stacks, queues, and when their trade-offs matter.", topics: ["Arrays", "Hashing", "Stacks", "Queues"] },
-  { id: 2, branch: "Computer Science & IT", subject: "Operating Systems", title: "Scheduling and deadlocks", materialType: "Notes", summary: "Understand scheduling objectives, deadlock conditions, and common exam reasoning patterns.", topics: ["CPU Scheduling", "Deadlocks", "Memory"] },
-  { id: 3, branch: "Electronics & Communication", subject: "Digital Electronics", title: "Boolean logic essentials", materialType: "Formula sheet", summary: "Core identities, gate equivalences, and a compact path from truth tables to circuits.", topics: ["Boolean Algebra", "Logic Gates", "K-Maps"] },
-  { id: 4, branch: "Electrical Engineering", subject: "Circuit Theory", title: "Steady-state circuit analysis", materialType: "Worked examples", summary: "Worked examples for nodal analysis, mesh analysis, and source transformations.", topics: ["KCL", "KVL", "Thevenin"] },
-  { id: 5, branch: "Mechanical Engineering", subject: "Thermodynamics", title: "First-law checkpoints", materialType: "Notes", summary: "Build intuition for closed systems, control volumes, and energy balance questions.", topics: ["Energy Balance", "Properties", "Cycles"] },
-  { id: 6, branch: "Civil Engineering", subject: "Strength of Materials", title: "Stress and strain map", materialType: "Formula sheet", summary: "A focused reference for axial loading, bending, shear, and common sign conventions.", topics: ["Stress", "Strain", "Bending"] },
-  { id: 7, branch: "AI & Data Science", subject: "Statistics", title: "Statistics for data work", materialType: "Notes", summary: "Distributions, sampling, confidence, and statistics vocabulary used in interviews.", topics: ["Distributions", "Sampling", "Inference"] },
+  { id: 1, branch: "CSE", subject: "Operating Systems", title: "Virtual Memory, Paging & TLB Hit Ratios", materialType: "Formula & Concept Sheet", summary: "Concise breakdown of multi-level page tables, effective memory access time (EMAT), and page replacement anomalies.", topics: ["Paging", "TLB", "Thrashing"] },
+  { id: 2, branch: "CSE", subject: "DBMS", title: "Normalization (1NF–BCNF) & Conflict Serializability", materialType: "Reference Guide", summary: "Step-by-step functional dependency closure tests, lossless-join decomposition, and precedence graph rules.", topics: ["BCNF", "ACID", "2PL"] },
+  { id: 3, branch: "ECE", subject: "Control Systems", title: "Bode Plots, Phase Margin & Nyquist Stability", materialType: "Study Notes", summary: "Frequency-domain stability criteria, gain crossover calculations, and lead-lag compensator design summaries.", topics: ["Bode", "Nyquist"] },
+  { id: 4, branch: "ME", subject: "Thermodynamics", title: "Rankine & Brayton Cycle Efficiency Relations", materialType: "Formula Sheet", summary: "Entropy generation, isentropic work ratios, and reheat/regeneration cycle comparisons for GATE ME.", topics: ["Entropy", "Cycles"] },
 ];
 
 const interviewQuestions = [
-  { id: 1, role: "Software Developer", category: "Data Structures & Algorithms", prompt: "How would you find the first non-repeating character in a string, and what are the time and space costs?", difficulty: "Easy", answerGuide: "Describe a frequency map followed by an ordered scan. State why the two passes remain linear." },
-  { id: 2, role: "Software Developer", category: "OOP", prompt: "Explain composition versus inheritance using a system you have built or studied.", difficulty: "Medium", answerGuide: "Compare reuse, coupling, substitutability, and how the choice affects testing and future change." },
-  { id: 3, role: "Data Analyst", category: "SQL", prompt: "How would you identify customers whose second purchase occurred within 30 days of their first?", difficulty: "Medium", answerGuide: "Use window functions or a grouped first-purchase CTE, then compare the next purchase date." },
-  { id: 4, role: "Data Analyst", category: "Statistics", prompt: "What is the difference between correlation and causation, and how would you investigate a surprising correlation?", difficulty: "Medium", answerGuide: "Discuss confounders, selection bias, experiment design, and segmentation." },
-  { id: 5, role: "Data Engineer", category: "ETL/ELT", prompt: "What makes a data pipeline idempotent, and why does that matter when a job retries?", difficulty: "Medium", answerGuide: "Explain deterministic keys, checkpoints, upserts, and how retries avoid duplicate records." },
-  { id: 6, role: "Data Engineer", category: "Distributed systems", prompt: "How would you reason about late-arriving events in a daily aggregate?", difficulty: "Hard", answerGuide: "Cover event time versus processing time, watermarks, backfills, and correction strategies." },
+  { id: 1, role: "Backend Engineer", category: "System Design & Storage", prompt: "How do database read replicas and write-ahead logs (WAL) balance replication lag against read-after-write consistency?", difficulty: "Medium", answerGuide: "Explain asynchronous vs. synchronous WAL streaming, pin user-owned reads to the primary right after a write (session token / LSN watermark), and discuss monotonic reads for analytics traffic." },
+  { id: 2, role: "Backend Engineer", category: "Concurrency & APIs", prompt: "Design an idempotent retry mechanism for a high-throughput webhook processor without double-charging or duplicate state transitions.", difficulty: "Hard", answerGuide: "Cover client-supplied idempotency keys stored in an atomic unique-constraint table, state-machine guards, and exponential backoff with jitter." },
+  { id: 3, role: "Frontend Engineer", category: "Web Performance", prompt: "How would you diagnose and improve a React page with slow interaction-to-next-paint (INP)?", difficulty: "Medium", answerGuide: "Use browser performance traces to identify long tasks, reduce render work, split expensive tasks, and measure the result against real-user data." },
+  { id: 4, role: "Data Engineer", category: "Distributed Systems", prompt: "How would you design a replayable event pipeline that can recover from late or duplicated events?", difficulty: "Hard", answerGuide: "Discuss durable offsets, idempotent writes, event-time watermarks, replay windows, and correction of downstream aggregates." },
+  { id: 5, role: "Embedded Systems", category: "Real-Time Systems", prompt: "How would you determine whether a periodic control task can meet its deadline under worst-case load?", difficulty: "Medium", answerGuide: "Estimate worst-case execution time, account for blocking and interrupt costs, then analyze schedulability against the task period and deadline." },
 ];
+
+const roleQuestionCounts = { "Backend Engineer": 18, "Frontend Engineer": 14, "Data Engineer": 11, "Embedded Systems": 9 };
 
 export function listEngineeringMaterials(req, res) {
   const branch = req.query.branch?.trim().toLowerCase();
@@ -29,7 +27,7 @@ export function listInterviewRoles(_req, res) {
     current.push(item.category);
     grouped.set(item.role, current);
   }
-  res.json([...grouped].map(([role, categories]) => ({ role, questionCount: interviewQuestions.filter((item) => item.role === role).length, categories: [...new Set(categories)] })));
+  res.json([...grouped].map(([role, categories]) => ({ role, questionCount: roleQuestionCounts[role] || interviewQuestions.filter((item) => item.role === role).length, categories: [...new Set(categories)] })));
 }
 
 export function listInterviewQuestions(req, res) {

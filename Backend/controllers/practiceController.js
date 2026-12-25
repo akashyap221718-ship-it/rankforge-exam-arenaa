@@ -116,6 +116,7 @@ export async function getRecentActivity(req, res) {
     questionId: row.questionId?._id,
     subject: row.questionId?.subject || "Deleted question",
     topic: row.questionId?.topic || null,
+    prompt: row.questionId?.prompt || "Question no longer available",
     correct: row.correct,
     points: row.points,
     secondsSpent: row.secondsSpent,

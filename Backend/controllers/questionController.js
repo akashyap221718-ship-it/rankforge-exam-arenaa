@@ -7,6 +7,7 @@ function readFilters(query) {
   if (query.search) {
     const expression = new RegExp(escaped(query.search), "i");
     filter.$or = [{ prompt: expression }, { subject: expression }, { topic: expression }, { tags: expression }];
+    if (mongoose.isValidObjectId(query.search)) filter.$or.push({ _id: query.search });
   }
   for (const field of ["subject", "topic", "exam"]) {
     if (query[field]) filter[field] = new RegExp(escaped(query[field]), "i");
