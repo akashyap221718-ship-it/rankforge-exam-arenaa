@@ -3,8 +3,15 @@
   "private": true,
   "version": "1.0.0",
   "packageManager": "pnpm@10.26.1",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
   "scripts": {
-    "build": "pnpm --filter @workspace/api-server run build && pnpm --filter @workspace/rankforge-exam-arena run build",
-    "start": "pnpm --filter @workspace/api-server run start"
+    "dev": "node dev.mjs",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "test": "npm run test --prefix server"
   }
 }

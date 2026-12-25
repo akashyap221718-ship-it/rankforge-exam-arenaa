@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Question — RankForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A14B4',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4338CA',
+        'on-primary-container': '#C1BEFF',
+        'primary-95': '#F2EFFF',
+        'primary-90': '#E3DFFF',
+        'primary-80': '#C3C0FF',
+        'secondary': '#0051D5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#316BF3',
+        'on-secondary-container': '#FEFCFF',
+        'secondary-95': '#EEF0FF',
+        'secondary-90': '#DBE1FF',
+        'tertiary': '#5C2F00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7D4200',
+        'on-tertiary-container': '#FFB477',
+        'tertiary-60': '#D97707',
+        'tertiary-95': '#FFEDE3',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#464554',
+        'outline': '#777586',
+        'outline-variant': '#C7C4D7',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#C3C0FF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#85F8C4',
+        'on-success-container': '#002114',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-primary-95 via-surface to-secondary-95 text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Desktop Sidebar -->
+  <aside class="w-64 shrink-0 hidden lg:flex flex-col justify-between bg-surface-container-lowest/75 backdrop-blur-xl border-r border-outline-variant/60 p-gutter-lg min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">RankForge</span>
+      </a>
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Main navigation">
+        <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="../practice-library/PracticeLibrary.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Practice</span>
+        </a>
+        <a href="../leaderboard/Leaderboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Progress / Leaderboard</span>
+        </a>
+        <a href="../engineering-materials/EngineeringMaterials.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Engineering Materials</span>
+        </a>
+        <a href="../interview-prep/InterviewPrep.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Interview Prep</span>
+        </a>
+        <a href="../learner-profile/LearnerProfile.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile</span>
+        </a>
+        <a href="../feedback/Feedback.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">feedback</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Feedback</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <main class="max-w-4xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Contextual Top Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../practice-library/PracticeLibrary.html" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-md bg-surface-container-lowest/85 border border-outline-variant/60 font-label text-label-md text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to question library</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">ID: 676a9f12c4e81b0012a4091e</span>
+          <div class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-container-lowest/90 border border-outline-variant/60 shadow-sm">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">timer</span>
+            <span id="elapsed-timer" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">01:24</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Question Glass Card -->
+      <article class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-xl border border-outline-variant/70 p-gutter-xl shadow-md flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-primary-95 text-primary font-label text-label-sm">Operating Systems</span>
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Virtual Memory</span>
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2 marks • GATE CS 2024</span>
+        </div>
+
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+          Which page replacement policy can exhibit Belady&#39;s anomaly when allocating additional physical memory frames to a process?
+        </h1>
+
+        <!-- Selectable MCQ Options -->
+        <fieldset class="flex flex-col gap-gutter-sm" id="mcq-options">
+          <legend class="sr-only">Select one option</legend>
+
+          <label class="mcq-opt flex items-center gap-gutter-md p-gutter-md rounded-lg bg-surface-container-low/60 border border-outline-variant/70 cursor-pointer hover:border-primary transition-colors duration-state-change">
+            <input type="radio" name="mcq" value="0" class="text-primary focus:ring-primary">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">A</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Least Recently Used (LRU)</span>
+          </label>
+
+          <label class="mcq-opt flex items-center gap-gutter-md p-gutter-md rounded-lg bg-surface-container-low/60 border border-outline-variant/70 cursor-pointer hover:border-primary transition-colors duration-state-change">
+            <input type="radio" name="mcq" value="1" checked class="text-primary focus:ring-primary">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">B</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">First-In, First-Out (FIFO)</span>
+          </label>
+
+          <label class="mcq-opt flex items-center gap-gutter-md p-gutter-md rounded-lg bg-surface-container-low/60 border border-outline-variant/70 cursor-pointer hover:border-primary transition-colors duration-state-change">
+            <input type="radio" name="mcq" value="2" class="text-primary focus:ring-primary">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">C</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Optimal Page Replacement (OPT)</span>
+          </label>
+
+          <label class="mcq-opt flex items-center gap-gutter-md p-gutter-md rounded-lg bg-surface-container-low/60 border border-outline-variant/70 cursor-pointer hover:border-primary transition-colors duration-state-change">
+            <input type="radio" name="mcq" value="3" class="text-primary focus:ring-primary">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">D</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Most Frequently Used with Stack Property</span>
+          </label>
+        </fieldset>
+
+        <!-- Submit Action Row (Before submission, answer & explanation stay hidden) -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant/50">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">POST /api/v1/practice/attempts</span>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" onclick="resetAttempt()" id="btn-reset" hidden class="px-gutter-md py-2.5 rounded-md bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">Reset state</button>
+            <button type="button" onclick="submitAttempt()" id="btn-submit" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary shadow-sm hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit answer</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Post-submission Result Panel (Hidden before submission) -->
+      <section id="result-panel" hidden role="status" class="rounded-xl bg-success-container/60 backdrop-blur-md border border-success/40 p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm text-on-success-container">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">check_circle</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm" id="result-heading">Correct answer!</h2>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-md" class="px-3 py-1 rounded-full bg-surface-container-lowest text-success font-label text-label-md tabular-nums">+15 points</span>
+            <span data-design-text-token="label-md" class="px-3 py-1 rounded-full bg-primary-95 text-primary font-label text-label-md tabular-nums">Rating: 1,657 (+15)</span>
+          </div>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-success-container">
+          <strong>Correct option:</strong> B — First-In, First-Out (FIFO)
+        </p>
+
+        <div class="rounded-lg bg-surface-container-lowest/90 p-gutter-md border border-outline-variant/50">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface mb-gutter-xs">Explanation</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            FIFO does not satisfy the stack inclusion property: the set of pages in memory with <em>k</em> frames is not always a subset of the pages in memory with <em>k + 1</em> frames. Consequently, increasing frames can paradoxically increase page faults (Belady&#39;s anomaly), whereas stack algorithms like LRU and OPT are immune to it.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end">
+          <a href="../practice-library/PracticeLibrary.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">
+            <span>Return to question library</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function submitAttempt() {
+      var selected = document.querySelector('input[name="mcq"]:checked');
+      var val = selected ? selected.value : '1';
+      var panel = document.getElementById('result-panel');
+      var heading = document.getElementById('result-heading');
+      if (val === '1') {
+        panel.className = 'rounded-xl bg-success-container/60 backdrop-blur-md border border-success/40 p-gutter-xl shadow-sm flex flex-col gap-gutter-md';
+        heading.textContent = 'Correct answer!';
+      } else {
+        panel.className = 'rounded-xl bg-error-container/70 backdrop-blur-md border border-error/40 p-gutter-xl shadow-sm flex flex-col gap-gutter-md';
+        heading.textContent = 'Incorrect — review the explanation';
+      }
+      panel.hidden = false;
+      document.getElementById('btn-submit').hidden = true;
+      document.getElementById('btn-reset').hidden = false;
+    }
+    function resetAttempt() {
+      document.getElementById('result-panel').hidden = true;
+      document.getElementById('btn-submit').hidden = false;
+      document.getElementById('btn-reset').hidden = true;
+    }
+  </script>
+
+
+</body></html>

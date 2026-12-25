@@ -1,0 +1,43 @@
+import cors from "cors";
+import express from "express";
+import helmet from "helmet";
+import apiRoutes from "../routes/index.js";
+import { errorHandler, notFound } from "../middlewares/errors.js";
+import { attachAuthSession } from "../middlewares/authSession.js";
+
+export function createApp() {
+  const app = express();
+  const allowedOrigins = new Set(
+    (process.env.CLIENT_ORIGIN || "")
+      .split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+  );
+
+  app.disable("x-powered-by");
+  if (process.env.TRUST_PROXY === "true") app.set("trust proxy", 1);
+  app.use(helmet());
+  app.use(
+    cors({
+      credentials: true,
+      origin(origin, callback) {
+        const allowed =
+          !origin ||
+          allowedOrigins.has(origin) ||
+          (allowedOrigins.size === 0 && process.env.NODE_ENV !== "production");
+        callback(
+          allowed ? null : new Error("Origin is not allowed by CORS"),
+          allowed,
+        );
+      },
+    }),
+  );
+  app.use(express.json({ limit: "1mb" }));
+  app.use(attachAuthSession);
+
+  app.get("/api/v1/healthz", (_req, res) => res.json({ status: "ok" }));
+  app.use("/api/v1", apiRoutes);
+  app.use(notFound);
+  app.use(errorHandler);
+  return app;
+}

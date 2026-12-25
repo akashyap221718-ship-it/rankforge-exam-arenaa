@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Question Bank — RankForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A14B4',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4338CA',
+        'on-primary-container': '#C1BEFF',
+        'primary-95': '#F2EFFF',
+        'primary-90': '#E3DFFF',
+        'primary-80': '#C3C0FF',
+        'secondary': '#0051D5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#316BF3',
+        'on-secondary-container': '#FEFCFF',
+        'secondary-95': '#EEF0FF',
+        'secondary-90': '#DBE1FF',
+        'tertiary': '#5C2F00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7D4200',
+        'on-tertiary-container': '#FFB477',
+        'tertiary-60': '#D97707',
+        'tertiary-95': '#FFEDE3',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#464554',
+        'outline': '#777586',
+        'outline-variant': '#C7C4D7',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#C3C0FF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#85F8C4',
+        'on-success-container': '#002114',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-primary-95 via-surface to-secondary-95 text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Desktop Sidebar -->
+  <aside class="w-64 shrink-0 hidden lg:flex flex-col justify-between bg-surface-container-lowest/75 backdrop-blur-xl border-r border-outline-variant/60 p-gutter-lg min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">RankForge</span>
+      </a>
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Main navigation">
+        <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="../practice-library/PracticeLibrary.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Practice</span>
+        </a>
+        <a href="../leaderboard/Leaderboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Progress / Leaderboard</span>
+        </a>
+        <a href="../engineering-materials/EngineeringMaterials.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Engineering Materials</span>
+        </a>
+        <a href="../interview-prep/InterviewPrep.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Interview Prep</span>
+        </a>
+        <a href="../learner-profile/LearnerProfile.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile</span>
+        </a>
+        <a href="../feedback/Feedback.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">feedback</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Feedback</span>
+        </a>
+        <div class="pt-gutter-md mt-gutter-md border-t border-outline-variant/60 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary px-3">Admin Area (Clerk Role)</span>
+          <a href="../admin-question-bank/AdminQuestionBank.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Question Admin</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <main class="max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Admin Header -->
+      <header class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div>
+          <div class="flex items-center gap-gutter-sm mb-1">
+            <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-primary-95 text-primary border border-primary/20 font-label text-label-sm">Admin Only</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">GET /api/v1/questions/admin</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Admin Question Bank</h1>
+        </div>
+        <a href="../admin-question-form/AdminQuestionForm.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary shadow-sm hover:bg-primary-container transition-colors duration-state-change self-start md:self-auto">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Create question</span>
+        </a>
+      </header>
+
+      <!-- Filters Toolbar -->
+      <section class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <div class="md:col-span-5 relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search admin question bank" placeholder="Search by MongoDB ID, prompt, or topic..." class="w-full rounded-md bg-surface-container-lowest border border-outline-variant pl-10 pr-gutter-md py-2 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+          <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <select aria-label="Subject" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-sm text-on-surface">
+              <option>Subject: All</option>
+              <option>Operating Systems</option>
+              <option>DBMS</option>
+              <option>Computer Networks</option>
+            </select>
+            <select aria-label="Topic" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-sm text-on-surface">
+              <option>Topic: All</option>
+              <option>Virtual Memory</option>
+              <option>Indexing</option>
+            </select>
+            <select aria-label="Type" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-sm text-on-surface">
+              <option>Type: MCQ</option>
+            </select>
+            <select aria-label="Published status" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-sm text-on-surface">
+              <option>Status: All</option>
+              <option>Published</option>
+              <option>Unpublished</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+          <select aria-label="Difficulty" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-sm text-on-surface">
+            <option>Difficulty: All</option>
+            <option>Easy</option>
+            <option>Medium</option>
+            <option>Hard</option>
+          </select>
+          <select aria-label="Tag" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-sm text-on-surface">
+            <option>Tag: All</option>
+            <option>#paging</option>
+            <option>#sql</option>
+          </select>
+          <select aria-label="Exam" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-sm text-on-surface">
+            <option>Exam: All</option>
+            <option>GATE CS</option>
+            <option>ISRO</option>
+          </select>
+          <select aria-label="Year" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-sm text-on-surface">
+            <option>Year: All</option>
+            <option>2025</option>
+            <option>2024</option>
+            <option>2023</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Admin Table -->
+      <section data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 shadow-sm overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low/80 border-b border-outline-variant/60">
+            <tr>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Question ID</th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface">Prompt &amp; Subject</th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Difficulty</th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Status</th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant/40">
+            <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+              <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">676a9f12c4e81b0012a4091e</td>
+              <td class="px-gutter-md py-3.5">
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Which page replacement policy can exhibit Belady&#39;s anomaly?</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Operating Systems • Virtual Memory • GATE CS 2024</p>
+              </td>
+              <td class="px-gutter-md py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span></td>
+              <td class="px-gutter-md py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Published</span></td>
+              <td class="px-gutter-md py-3.5 text-right whitespace-nowrap">
+                <a href="../admin-question-form/AdminQuestionForm.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-surface-container-low text-on-surface font-label text-label-sm hover:bg-surface-container mr-1">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                  <span>Edit</span>
+                </a>
+                <button type="button" onclick="openDeleteModal(&#39;676a9f12c4e81b0012a4091e&#39;)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-error-container text-on-error-container font-label text-label-sm hover:bg-error hover:text-on-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                  <span>Delete</span>
+                </button>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+              <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">676a9f12c4e81b0012a4095c</td>
+              <td class="px-gutter-md py-3.5">
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Which isolation level prevents phantom reads in standard SQL?</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">DBMS • Transactions • GATE CS 2025</p>
+              </td>
+              <td class="px-gutter-md py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Hard</span></td>
+              <td class="px-gutter-md py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-sm">Unpublished</span></td>
+              <td class="px-gutter-md py-3.5 text-right whitespace-nowrap">
+                <a href="../admin-question-form/AdminQuestionForm.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-surface-container-low text-on-surface font-label text-label-sm hover:bg-surface-container mr-1">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                  <span>Edit</span>
+                </a>
+                <button type="button" onclick="openDeleteModal(&#39;676a9f12c4e81b0012a4095c&#39;)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-error-container text-on-error-container font-label text-label-sm hover:bg-error hover:text-on-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                  <span>Delete</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Pagination -->
+      <nav aria-label="Admin pagination" class="rounded-lg bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/60 px-gutter-lg py-3 flex items-center justify-between">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Showing 1–2 of 142 questions</span>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" disabled class="px-3 py-1.5 rounded-md border border-outline-variant/60 text-on-surface-variant/60 font-label text-label-sm">Previous</button>
+          <button type="button" class="px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm">1</button>
+          <button type="button" class="px-3 py-1.5 rounded-md border border-outline-variant text-on-surface font-label text-label-sm">Next</button>
+        </div>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" class="fixed inset-0 z-50 bg-scrim/40 backdrop-blur-sm flex items-center justify-center p-gutter-md">
+    <div class="max-w-md w-full rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm text-error">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">warning</span>
+        <h2 id="delete-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Confirm question deletion</h2>
+      </div>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        This will permanently delete question <code id="delete-target-id" class="font-mono text-mono-sm text-on-surface">676a9f12c4e81b0012a4091e</code> via <code class="font-mono text-mono-sm">DELETE /api/v1/questions/admin/:id</code>.
+      </p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" onclick="closeDeleteModal()" class="px-gutter-md py-2 rounded-md bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">Cancel</button>
+        <button type="button" onclick="closeDeleteModal()" class="px-gutter-md py-2 rounded-md bg-error text-on-error font-label text-label-md">Delete permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openDeleteModal(id) {
+      document.getElementById('delete-target-id').textContent = id;
+      document.getElementById('delete-modal').hidden = false;
+    }
+    function closeDeleteModal() {
+      document.getElementById('delete-modal').hidden = true;
+    }
+  </script>
+
+
+</body></html>

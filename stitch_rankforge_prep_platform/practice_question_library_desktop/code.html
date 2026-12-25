@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Question Library — RankForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A14B4',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4338CA',
+        'on-primary-container': '#C1BEFF',
+        'primary-95': '#F2EFFF',
+        'primary-90': '#E3DFFF',
+        'primary-80': '#C3C0FF',
+        'secondary': '#0051D5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#316BF3',
+        'on-secondary-container': '#FEFCFF',
+        'secondary-95': '#EEF0FF',
+        'secondary-90': '#DBE1FF',
+        'tertiary': '#5C2F00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7D4200',
+        'on-tertiary-container': '#FFB477',
+        'tertiary-60': '#D97707',
+        'tertiary-95': '#FFEDE3',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#464554',
+        'outline': '#777586',
+        'outline-variant': '#C7C4D7',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#C3C0FF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#85F8C4',
+        'on-success-container': '#002114',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-primary-95 via-surface to-secondary-95 text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Desktop Sidebar -->
+  <aside class="w-64 shrink-0 hidden lg:flex flex-col justify-between bg-surface-container-lowest/75 backdrop-blur-xl border-r border-outline-variant/60 p-gutter-lg min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">RankForge</span>
+      </a>
+
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Main navigation">
+        <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="../practice-library/PracticeLibrary.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Practice</span>
+        </a>
+        <a href="../leaderboard/Leaderboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Progress / Leaderboard</span>
+        </a>
+        <a href="../engineering-materials/EngineeringMaterials.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Engineering Materials</span>
+        </a>
+        <a href="../interview-prep/InterviewPrep.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Interview Prep</span>
+        </a>
+        <a href="../learner-profile/LearnerProfile.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile</span>
+        </a>
+        <a href="../feedback/Feedback.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">feedback</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Feedback</span>
+        </a>
+        <div class="pt-gutter-md mt-gutter-md border-t border-outline-variant/60 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-3">Admin Area</span>
+          <a href="../admin-question-bank/AdminQuestionBank.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Question Admin</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-variant/60">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-primary-90 text-primary flex items-center justify-center font-label text-label-md">AM</div>
+        <div class="min-w-0 flex-1">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Aarav Mehta</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">@aarav.mehta</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <main class="max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <header class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Practice Question Library</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Published MCQ questions from <code class="font-mono text-mono-sm text-primary">GET /api/v1/questions/practice</code> (<code class="font-mono text-mono-sm">{ items, pagination }</code>)
+          </p>
+        </div>
+        <!-- View state switcher for testing loading, no-results, error -->
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="List state">
+          <button type="button" onclick="setLibState(&#39;ready&#39;)" id="lib-btn-ready" class="px-3 py-1.5 rounded-full font-label text-label-sm bg-primary text-on-primary">Results (4)</button>
+          <button type="button" onclick="setLibState(&#39;loading&#39;)" id="lib-btn-loading" class="px-3 py-1.5 rounded-full font-label text-label-sm bg-surface-container-low text-on-surface-variant">Loading</button>
+          <button type="button" onclick="setLibState(&#39;empty&#39;)" id="lib-btn-empty" class="px-3 py-1.5 rounded-full font-label text-label-sm bg-surface-container-low text-on-surface-variant">No results</button>
+          <button type="button" onclick="setLibState(&#39;error&#39;)" id="lib-btn-error" class="px-3 py-1.5 rounded-full font-label text-label-sm bg-surface-container-low text-on-surface-variant">Request error</button>
+        </div>
+      </header>
+
+      <!-- Search, Filters & Sort Glass Toolbar -->
+      <section class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <label class="md:col-span-5 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Search questions</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" placeholder="Search prompt, topic, or tag..." class="w-full rounded-md bg-surface-container-lowest border border-outline-variant pl-10 pr-gutter-md py-2 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+          </label>
+
+          <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Sort by</span>
+            <select class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option>Created date (Newest)</option>
+              <option>Updated date</option>
+              <option>Subject (A–Z)</option>
+              <option>Difficulty</option>
+              <option>Year (Descending)</option>
+            </select>
+          </label>
+
+          <div class="md:col-span-4 flex items-center justify-end gap-gutter-sm">
+            <button type="button" onclick="setLibState(&#39;ready&#39;)" class="px-gutter-md py-2 rounded-md bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container">Reset filters</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm">
+          <select aria-label="Filter by subject" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-sm text-on-surface">
+            <option>Subject: All</option>
+            <option>Operating Systems</option>
+            <option>DBMS</option>
+            <option>Computer Networks</option>
+            <option>Algorithms</option>
+          </select>
+          <select aria-label="Filter by topic" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-sm text-on-surface">
+            <option>Topic: All</option>
+            <option>Virtual Memory</option>
+            <option>Indexing &amp; B+ Trees</option>
+            <option>TCP Congestion</option>
+          </select>
+          <select aria-label="Filter by difficulty" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-sm text-on-surface">
+            <option>Difficulty: All</option>
+            <option>Easy</option>
+            <option>Medium</option>
+            <option>Hard</option>
+          </select>
+          <select aria-label="Filter by tag" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-sm text-on-surface">
+            <option>Tag: All</option>
+            <option>#paging</option>
+            <option>#sql</option>
+            <option>#graph-theory</option>
+          </select>
+          <select aria-label="Filter by exam" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-sm text-on-surface">
+            <option>Exam: All</option>
+            <option>GATE CS</option>
+            <option>ISRO</option>
+            <option>UGC NET</option>
+          </select>
+          <select aria-label="Filter by year" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-sm text-on-surface">
+            <option>Year: All</option>
+            <option>2025</option>
+            <option>2024</option>
+            <option>2023</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Loading State -->
+      <section id="lib-loading" hidden class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <div class="rounded-lg bg-surface-container-lowest/70 border border-outline-variant/50 p-gutter-lg animate-pulse flex flex-col gap-gutter-sm">
+          <div class="h-4 w-1/3 bg-surface-container rounded"></div>
+          <div class="h-5 w-5/6 bg-surface-container rounded"></div>
+          <div class="h-4 w-1/2 bg-surface-container rounded"></div>
+        </div>
+        <div class="rounded-lg bg-surface-container-lowest/70 border border-outline-variant/50 p-gutter-lg animate-pulse flex flex-col gap-gutter-sm">
+          <div class="h-4 w-1/3 bg-surface-container rounded"></div>
+          <div class="h-5 w-5/6 bg-surface-container rounded"></div>
+          <div class="h-4 w-1/2 bg-surface-container rounded"></div>
+        </div>
+      </section>
+
+      <!-- Empty / No-Results State -->
+      <section id="lib-empty" hidden class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-[40px] text-on-surface-variant" aria-hidden="true">search_off</span>
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">No matching MCQ questions</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-md">Try clearing one or more subject, exam, or year filters to view published practice questions.</p>
+        <button type="button" onclick="setLibState(&#39;ready&#39;)" class="px-gutter-lg py-2 rounded-md bg-primary text-on-primary font-label text-label-md">Clear all filters</button>
+      </section>
+
+      <!-- Request Error State -->
+      <section id="lib-error" hidden role="alert" class="rounded-lg bg-error-container/80 border border-error/40 p-gutter-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-start gap-gutter-sm text-on-error-container">
+          <span class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">error</span>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">Unable to load practice questions</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm">Request to <code class="font-mono text-mono-sm">/api/v1/questions/practice</code> timed out (504). Check your connection and retry.</p>
+          </div>
+        </div>
+        <button type="button" onclick="setLibState(&#39;ready&#39;)" class="px-gutter-md py-2 rounded-md bg-error text-on-error font-label text-label-md shrink-0">Retry request</button>
+      </section>
+
+      <!-- Ready Results Grid -->
+      <section id="lib-ready" class="flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <!-- Card 1 -->
+          <article class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-primary-95 text-primary font-label text-label-sm">Operating Systems</span>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2 marks</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Which page replacement policy can exhibit Belady&#39;s anomaly when allocating additional frames?</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Topic: Virtual Memory • GATE CS 2024 • ID: <code class="font-mono text-mono-sm">676a9f12c4e81b0012a4091e</code></p>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm">#paging</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm">#fifo</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant/40 flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">MCQ • 4 options</span>
+              <a href="../practice-question/PracticeQuestion.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                <span>Solve question</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-secondary-95 text-secondary font-label text-label-sm">DBMS</span>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Hard</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2 marks</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Given a B+ tree with 4KB block size and 12-byte key, what is the maximum order of an internal node?</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Topic: Indexing • GATE CS 2023 • ID: <code class="font-mono text-mono-sm">676a9f12c4e81b0012a4092a</code></p>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm">#b-plus-tree</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm">#indexing</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant/40 flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">MCQ • 4 options</span>
+              <a href="../practice-question/PracticeQuestion.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                <span>Solve question</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-primary-95 text-primary font-label text-label-sm">Computer Networks</span>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Easy</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1 mark</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">After a triple duplicate ACK in TCP Reno, how is the congestion window (cwnd) adjusted?</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Topic: TCP Congestion • ISRO 2024 • ID: <code class="font-mono text-mono-sm">676a9f12c4e81b0012a4093f</code></p>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm">#tcp</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm">#reno</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant/40 flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">MCQ • 4 options</span>
+              <a href="../practice-question/PracticeQuestion.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                <span>Solve question</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-secondary-95 text-secondary font-label text-label-sm">Algorithms</span>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2 marks</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">What is the tightest worst-case time complexity of Dijkstra&#39;s algorithm with a binary min-heap?</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Topic: Graph Theory • GATE CS 2025 • ID: <code class="font-mono text-mono-sm">676a9f12c4e81b0012a4094b</code></p>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm">#graph-theory</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm">#shortest-path</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant/40 flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">MCQ • 4 options</span>
+              <a href="../practice-question/PracticeQuestion.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                <span>Solve question</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Pagination Bar -->
+        <nav aria-label="Pagination" class="rounded-lg bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/60 px-gutter-lg py-3 flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Showing 1–4 of 128 published questions (Page 1 of 32)</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" disabled class="px-3 py-1.5 rounded-md border border-outline-variant/60 text-on-surface-variant/60 font-label text-label-sm cursor-not-allowed">Previous</button>
+            <button type="button" class="px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm tabular-nums">1</button>
+            <button type="button" class="px-3 py-1.5 rounded-md hover:bg-surface-container-low text-on-surface font-label text-label-sm tabular-nums">2</button>
+            <button type="button" class="px-3 py-1.5 rounded-md hover:bg-surface-container-low text-on-surface font-label text-label-sm tabular-nums">3</button>
+            <button type="button" class="px-3 py-1.5 rounded-md border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-low">Next</button>
+          </div>
+        </nav>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function setLibState(state) {
+      ['ready', 'loading', 'empty', 'error'].forEach(function (id) {
+        document.getElementById('lib-' + id).hidden = id !== state;
+        var btn = document.getElementById('lib-btn-' + id);
+        btn.className = id === state
+          ? 'px-3 py-1.5 rounded-full font-label text-label-sm bg-primary text-on-primary'
+          : 'px-3 py-1.5 rounded-full font-label text-label-sm bg-surface-container-low text-on-surface-variant';
+      });
+    }
+  </script>
+
+
+</body></html>

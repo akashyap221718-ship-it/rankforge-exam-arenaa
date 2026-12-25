@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Question (Mobile) — RankForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A14B4',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4338CA',
+        'on-primary-container': '#C1BEFF',
+        'primary-95': '#F2EFFF',
+        'primary-90': '#E3DFFF',
+        'primary-80': '#C3C0FF',
+        'secondary': '#0051D5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#316BF3',
+        'on-secondary-container': '#FEFCFF',
+        'secondary-95': '#EEF0FF',
+        'secondary-90': '#DBE1FF',
+        'tertiary': '#5C2F00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7D4200',
+        'on-tertiary-container': '#FFB477',
+        'tertiary-60': '#D97707',
+        'tertiary-95': '#FFEDE3',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#464554',
+        'outline': '#777586',
+        'outline-variant': '#C7C4D7',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#C3C0FF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#85F8C4',
+        'on-success-container': '#002114',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-primary-95 via-surface to-secondary-95 text-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="sticky top-0 z-20 px-gutter-md py-3 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/60 flex items-center justify-between">
+    <a href="../practice-library-mobile/PracticeLibraryMobile.html" class="inline-flex items-center gap-1 font-label text-label-md text-on-surface">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      <span>Library</span>
+    </a>
+    <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/60">
+      <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">timer</span>
+      <span class="font-mono text-mono-sm tabular-nums">01:24</span>
+    </div>
+  </header>
+
+  <main class="px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+    <article class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-xl border border-outline-variant/70 p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-0.5 rounded-full bg-primary-95 text-primary font-label text-label-sm">Operating Systems</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span>
+      </div>
+      <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+        Which page replacement policy can exhibit Belady&#39;s anomaly when allocating additional frames?
+      </h1>
+
+      <fieldset class="flex flex-col gap-gutter-xs">
+        <label class="flex items-center gap-gutter-sm p-3 rounded-lg bg-surface-container-low/70 border border-outline-variant/70">
+          <input type="radio" name="mcq_m" value="0" class="text-primary">
+          <span class="font-body text-body-md">Least Recently Used (LRU)</span>
+        </label>
+        <label class="flex items-center gap-gutter-sm p-3 rounded-lg bg-surface-container-low/70 border border-outline-variant/70">
+          <input type="radio" name="mcq_m" value="1" checked class="text-primary">
+          <span class="font-body text-body-md">First-In, First-Out (FIFO)</span>
+        </label>
+        <label class="flex items-center gap-gutter-sm p-3 rounded-lg bg-surface-container-low/70 border border-outline-variant/70">
+          <input type="radio" name="mcq_m" value="2" class="text-primary">
+          <span class="font-body text-body-md">Optimal Page Replacement (OPT)</span>
+        </label>
+      </fieldset>
+
+      <button type="button" onclick="document.getElementById(&#39;m-res&#39;).hidden=false" class="w-full py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Submit answer</button>
+    </article>
+
+    <section id="m-res" hidden role="status" class="rounded-xl bg-success-container/75 border border-success/40 p-gutter-md flex flex-col gap-gutter-xs text-on-success-container">
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-lg">Correct! +15 pts</span>
+        <span class="font-mono text-mono-sm tabular-nums">Rating: 1,657</span>
+      </div>
+      <p class="font-body text-body-sm">FIFO violates the stack inclusion property, allowing page faults to rise with more frames.</p>
+    </section>
+  </main>
+
+
+</body></html>

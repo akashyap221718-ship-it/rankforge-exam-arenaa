@@ -4,10 +4,10 @@
   "files": [],
   "references": [
     {
-      "path": "./lib/db"
+      "path": "./server/database"
     },
     {
-      "path": "./lib/api-client-react"
+      "path": "./client/src/services/api-client-react"
     },
     {
       "path": "./lib/api-zod"

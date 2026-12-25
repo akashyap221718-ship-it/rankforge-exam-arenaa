@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Afacad Flux", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-width: 320px;
+    background: #f8f9ff;
+    font-family: var(--font-body);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: radial-gradient(ellipse at 12% 8%, rgba(195,192,255,.34), transparent 32%), radial-gradient(ellipse at 85% 75%, rgba(219,225,255,.5), transparent 36%), linear-gradient(135deg,#f2efff 0%,#f8f9ff 48%,#eef0ff 100%);
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  ::selection {
+    color: #fff;
+    background: #2a14b4;
+  }
+}
+
+@layer components {
+  .glass-panel { @apply rounded-2xl border border-white/80 bg-white/65 shadow-[0_14px_42px_-30px_rgba(24,20,74,.3)] backdrop-blur-2xl; }
+  .section-title { @apply font-display text-xl font-bold tracking-tight text-slate-900; }
+  .primary-btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[#2a14b4] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-indigo-950/10 transition hover:bg-[#4338ca] disabled:cursor-wait disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2; }
+  .secondary-btn { @apply inline-flex min-h-9 items-center justify-center rounded-xl border border-indigo-100 bg-white/75 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50; }
+  .field-wrap { @apply block text-sm font-semibold text-slate-700; }
+  .field { @apply min-h-11 w-full rounded-xl border border-[#c7c4d7] bg-white/85 px-3 py-2 text-sm font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 disabled:bg-slate-100 disabled:text-slate-500; }
+  .side-link { @apply flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-indigo-50/80 hover:text-indigo-800; }
+  .side-link-active { @apply bg-indigo-100/80 text-indigo-900 shadow-sm; }
+  .icon-btn { @apply grid size-10 place-items-center rounded-xl border border-indigo-100 bg-white/75 text-lg text-indigo-800; }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+}

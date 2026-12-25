@@ -1,0 +1,26 @@
+import { useMemo } from 'react'
+import { apiUrl } from '../lib/api'
+
+function BrandMark() {
+  return <div className="grid size-9 place-items-center rounded-xl bg-[#2a14b4] text-white shadow-sm" aria-hidden="true"><svg viewBox="0 0 24 24" className="size-5 fill-current"><path d="M13.2 2.7 5.4 13h5.1l-.5 8.3L18.6 11h-5.2l-.2-8.3Z"/></svg></div>
+}
+
+function Feature({icon,title,text}:{icon:string;title:string;text:string}) {
+  return <article className="rounded-2xl border border-white/80 bg-white/65 p-4 shadow-sm backdrop-blur-xl sm:p-5"><span className="material-symbols-outlined text-2xl text-indigo-700">{icon}</span><h2 className="mt-2 font-display text-base font-semibold">{title}</h2><p className="mt-1 text-xs leading-5 text-slate-600">{text}</p></article>
+}
+
+export default function AuthPage() {
+  const authError = useMemo(() => new URLSearchParams(location.search).has('authError'), [])
+  return <div className="min-h-screen bg-[radial-gradient(ellipse_at_16%_22%,rgba(195,192,255,.34),transparent_35%),radial-gradient(ellipse_at_86%_70%,rgba(219,225,255,.55),transparent_38%),linear-gradient(135deg,#f2efff_0%,#f8f9ff_48%,#eef0ff_100%)] text-[#0b1c30]">
+    <header className="border-b border-white/70 bg-white/60 backdrop-blur-2xl"><div className="mx-auto flex min-h-[60px] max-w-7xl items-center gap-3 px-5 sm:px-8"><BrandMark/><span className="font-display text-lg font-bold tracking-tight">RankForge</span></div></header>
+    <main className="mx-auto grid min-h-[calc(100svh-61px)] w-full max-w-6xl items-center gap-10 px-5 py-10 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:py-16">
+      <section className="flex flex-col gap-6 lg:col-span-7"><div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/80 bg-white/60 px-3.5 py-1.5 shadow-sm"><span className="material-symbols-outlined text-base text-amber-600">workspace_premium</span><span className="text-xs font-semibold">Exam Prep &amp; Learner Progress Platform</span></div><div><h1 className="max-w-2xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Sharpen core engineering concepts with structured MCQ practice.</h1><p className="mt-5 max-w-[38rem] text-base leading-7 text-slate-600 sm:text-[17px]">Track subject-wise accuracy, maintain your daily practice streak, browse curated engineering materials, and prepare for technical interviews in one focused workspace.</p></div><div className="grid gap-3 sm:grid-cols-3 sm:gap-4"><Feature icon="quiz" title="Targeted MCQs" text="Filter by subject, topic, exam, and year with instant explanations."/><Feature icon="local_fire_department" title="365-Day Streak" text="Measure focus minutes, rating growth, and daily consistency."/><Feature icon="menu_book" title="Prep Library" text="Branch-filtered notes and role-based interview answer guides."/></div></section>
+      <section className="lg:col-span-5" aria-label="Sign in"><div className="rounded-[1.65rem] border border-white/85 bg-white/75 p-5 shadow-[0_24px_70px_-32px_rgba(24,20,74,.34)] backdrop-blur-2xl sm:p-8"><div className="flex items-center justify-between gap-3 border-b border-indigo-100 pb-4"><div><h2 className="font-display text-xl font-semibold">Sign in to RankForge</h2><p className="mt-1 text-xs text-slate-600">Secure sign-in with your Google account</p></div><span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 font-mono text-[11px] font-medium text-indigo-800">Google OAuth</span></div>
+        {authError&&<div role="alert" className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">Google sign-in did not complete. Please try again.</div>}
+        <div className="mt-6 rounded-2xl border border-dashed border-indigo-200 bg-indigo-50/40 p-5 sm:p-6"><p className="mb-4 text-sm leading-6 text-slate-600">Continue with Google to create or open your RankForge learner profile.</p><a href={apiUrl('/auth/google')} className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"><GoogleIcon/>Continue with Google</a><p className="mt-4 text-center text-xs leading-5 text-slate-500">RankForge receives your name, verified email address and profile image. Your Google password is never shared with RankForge.</p></div>
+        <p className="mt-5 text-xs leading-5 text-slate-500">By continuing, you agree to use your Google account to sign in. Your first successful sign-in creates your learner account.</p></div></section>
+    </main>
+  </div>
+}
+
+function GoogleIcon(){return <svg aria-hidden="true" viewBox="0 0 48 48" className="size-5"><path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15Z"/><path fill="#4CAF50" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.9 1.3-4.2 2-6.8 2-5.3 0-9.8-3.6-11.4-8.4H5.7v5.3A20 20 0 0 0 24 44Z"/><path fill="#1976D2" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.7a20 20 0 0 0 0 17.8l6.9-5.3Z"/><path fill="#EA4335" d="M24 12c3 0 5.6 1 7.7 3l5.8-5.8A19.4 19.4 0 0 0 24 4 20 20 0 0 0 5.7 15.1l6.9 5.3C14.2 15.6 18.7 12 24 12Z"/></svg>}

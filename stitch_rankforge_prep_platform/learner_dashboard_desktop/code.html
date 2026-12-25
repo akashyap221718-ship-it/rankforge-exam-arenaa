@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learner Dashboard — RankForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A14B4',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4338CA',
+        'on-primary-container': '#C1BEFF',
+        'primary-95': '#F2EFFF',
+        'primary-90': '#E3DFFF',
+        'primary-80': '#C3C0FF',
+        'secondary': '#0051D5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#316BF3',
+        'on-secondary-container': '#FEFCFF',
+        'secondary-95': '#EEF0FF',
+        'secondary-90': '#DBE1FF',
+        'tertiary': '#5C2F00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7D4200',
+        'on-tertiary-container': '#FFB477',
+        'tertiary-60': '#D97707',
+        'tertiary-95': '#FFEDE3',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#464554',
+        'outline': '#777586',
+        'outline-variant': '#C7C4D7',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#C3C0FF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#85F8C4',
+        'on-success-container': '#002114',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-primary-95 via-surface to-secondary-95 text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Desktop Sidebar -->
+  <aside class="w-64 shrink-0 hidden lg:flex flex-col justify-between bg-surface-container-lowest/75 backdrop-blur-xl border-r border-outline-variant/60 p-gutter-lg min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">RankForge</span>
+      </a>
+
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Main navigation">
+        <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="../practice-library/PracticeLibrary.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Practice</span>
+        </a>
+        <a href="../leaderboard/Leaderboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Progress / Leaderboard</span>
+        </a>
+        <a href="../engineering-materials/EngineeringMaterials.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Engineering Materials</span>
+        </a>
+        <a href="../interview-prep/InterviewPrep.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Interview Prep</span>
+        </a>
+        <a href="../learner-profile/LearnerProfile.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile</span>
+        </a>
+        <a href="../feedback/Feedback.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">feedback</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Feedback</span>
+        </a>
+
+        <!-- Admin-only navigation visibly separated -->
+        <div id="admin-nav-group" class="pt-gutter-md mt-gutter-md border-t border-outline-variant/60 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-3">Admin Area</span>
+          <a href="../admin-question-bank/AdminQuestionBank.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Question Admin</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-variant/60">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-primary-90 text-primary flex items-center justify-center font-label text-label-md">AM</div>
+        <div class="min-w-0 flex-1">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Aarav Mehta</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">@aarav.mehta</p>
+        </div>
+      </div>
+      <a href="../sign-in-entry/SignInEntry.html" class="flex items-center gap-gutter-xs text-body-sm text-on-surface-variant hover:text-error px-2 py-1 rounded transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Sign out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-20 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/60 px-gutter-md py-3 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">RankForge</span>
+      </div>
+      <a href="../practice-library/PracticeLibrary.html" class="px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm">Practice</a>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Greeting & Primary CTA -->
+      <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Welcome back, Aarav</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Aggregated from <code class="font-mono text-mono-sm text-primary">/api/v1/profile</code>, <code class="font-mono text-mono-sm text-primary">/practice/progress</code>, <code class="font-mono text-mono-sm text-primary">recent-activity</code> &amp; <code class="font-mono text-mono-sm text-primary">activity-calendar</code>
+          </p>
+        </div>
+        <a href="../practice-library/PracticeLibrary.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary shadow-sm hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change self-start md:self-auto">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Begin practicing</span>
+        </a>
+      </section>
+
+      <!-- Profile Completion Card -->
+      <section class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs flex-1">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Profile completion</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded-full bg-primary-95 text-primary tabular-nums">82%</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Add your target companies and preferred job role to tailor interview prep recommendations.</p>
+          <div class="w-full max-w-md h-2 rounded-full bg-surface-container mt-gutter-xs overflow-hidden">
+            <div class="h-full w-[82%] rounded-full bg-primary"></div>
+          </div>
+        </div>
+        <a href="../learner-profile/LearnerProfile.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-state-change self-start md:self-auto">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Complete profile</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- 7 Summary Metrics Grid -->
+      <section aria-label="Summary metrics" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-gutter-md">
+        <article class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Attempted</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">312</span>
+        </article>
+        <article class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Solved</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-success tabular-nums">264</span>
+        </article>
+        <article class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Accuracy</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">84.6%</span>
+        </article>
+        <article class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Rating</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">1,642</span>
+        </article>
+        <article class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Points</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-secondary tabular-nums">4,280</span>
+        </article>
+        <article class="rounded-lg bg-warning-container/70 backdrop-blur-md border border-tertiary-60/30 p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">local_fire_department</span>
+            Streak
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-warning-container tabular-nums">14d</span>
+        </article>
+        <article class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Focus min</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">1,420</span>
+        </article>
+      </section>
+
+      <!-- Per-Subject Progress + Recent Practice Activity -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Per-subject progress bars -->
+        <section class="lg:col-span-6 rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Subject Progress</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">/practice/progress</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Operating Systems</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">68 / 80 (85%)</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full w-[85%] rounded-full bg-primary"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Database Management Systems</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">54 / 64 (84%)</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full w-[84%] rounded-full bg-secondary"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Computer Networks</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">49 / 70 (70%)</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full w-[70%] rounded-full bg-primary-container"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Algorithms &amp; Data Structures</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">93 / 98 (95%)</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full w-[95%] rounded-full bg-success"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Practice Activity -->
+        <section class="lg:col-span-6 rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Recent Practice Activity</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">/practice/recent-activity</span>
+          </header>
+
+          <ul class="divide-y divide-outline-variant/40">
+            <li class="py-3 flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0">
+                <a href="../practice-question/PracticeQuestion.html" class="font-label text-label-md text-on-surface hover:text-primary truncate block">Page Replacement — Belady&#39;s Anomaly</a>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Operating Systems • 2h ago • 2m 14s</span>
+              </div>
+              <span data-design-text-token="label-sm" class="shrink-0 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">+15 pts</span>
+            </li>
+            <li class="py-3 flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0">
+                <a href="../practice-question/PracticeQuestion.html" class="font-label text-label-md text-on-surface hover:text-primary truncate block">B+ Tree Order &amp; Leaf Splitting</a>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">DBMS • Yesterday • 3m 05s</span>
+              </div>
+              <span data-design-text-token="label-sm" class="shrink-0 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">+20 pts</span>
+            </li>
+            <li class="py-3 flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0">
+                <a href="../practice-question/PracticeQuestion.html" class="font-label text-label-md text-on-surface hover:text-primary truncate block">TCP Slow Start Threshold Calculation</a>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Computer Networks • 2d ago • 4m 18s</span>
+              </div>
+              <span data-design-text-token="label-sm" class="shrink-0 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Incorrect</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- 365-Day Activity Heatmap -->
+      <section class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">365-Day Activity Calendar</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Daily solved MCQs over the past 52 weeks</p>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <div class="px-3 py-1.5 rounded-md bg-warning-container/70 text-on-warning-container flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_fire_department</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Current: 14 days</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-md bg-primary-95 text-primary flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">emoji_events</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Longest: 21 days</span>
+            </div>
+          </div>
+        </header>
+
+        <div id="heatmap-grid" class="grid grid-flow-col grid-rows-7 gap-1 overflow-x-auto pb-2" aria-label="365-day activity heatmap"></div>
+
+        <div class="flex items-center justify-end gap-gutter-xs text-body-sm text-on-surface-variant">
+          <span data-design-text-token="body-sm">Less</span>
+          <span class="w-3 h-3 rounded-sm bg-surface-container"></span>
+          <span class="w-3 h-3 rounded-sm bg-primary-80"></span>
+          <span class="w-3 h-3 rounded-sm bg-secondary-container"></span>
+          <span class="w-3 h-3 rounded-sm bg-primary"></span>
+          <span data-design-text-token="body-sm">More</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var grid = document.getElementById('heatmap-grid');
+      var levels = ['bg-surface-container', 'bg-primary-80', 'bg-secondary-container', 'bg-primary'];
+      for (var i = 0; i < 364; i++) {
+        var cell = document.createElement('span');
+        var lvl = (i * 7 + (i % 5)) % 9;
+        var cls = lvl < 3 ? levels[0] : (lvl < 5 ? levels[1] : (lvl < 7 ? levels[2] : levels[3]));
+        cell.className = 'w-3 h-3 rounded-sm ' + cls;
+        cell.title = 'Day ' + (i + 1) + ': ' + (lvl < 3 ? 0 : lvl) + ' attempts';
+        grid.appendChild(cell);
+      }
+    })();
+  </script>
+
+
+</body></html>

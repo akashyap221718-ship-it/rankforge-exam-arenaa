@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learner Profile &amp; Settings — RankForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A14B4',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4338CA',
+        'on-primary-container': '#C1BEFF',
+        'primary-95': '#F2EFFF',
+        'primary-90': '#E3DFFF',
+        'primary-80': '#C3C0FF',
+        'secondary': '#0051D5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#316BF3',
+        'on-secondary-container': '#FEFCFF',
+        'secondary-95': '#EEF0FF',
+        'secondary-90': '#DBE1FF',
+        'tertiary': '#5C2F00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7D4200',
+        'on-tertiary-container': '#FFB477',
+        'tertiary-60': '#D97707',
+        'tertiary-95': '#FFEDE3',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#464554',
+        'outline': '#777586',
+        'outline-variant': '#C7C4D7',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#C3C0FF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#85F8C4',
+        'on-success-container': '#002114',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-primary-95 via-surface to-secondary-95 text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Desktop Sidebar -->
+  <aside class="w-64 shrink-0 hidden lg:flex flex-col justify-between bg-surface-container-lowest/75 backdrop-blur-xl border-r border-outline-variant/60 p-gutter-lg min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">RankForge</span>
+      </a>
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Main navigation">
+        <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="../practice-library/PracticeLibrary.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Practice</span>
+        </a>
+        <a href="../leaderboard/Leaderboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Progress / Leaderboard</span>
+        </a>
+        <a href="../engineering-materials/EngineeringMaterials.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Engineering Materials</span>
+        </a>
+        <a href="../interview-prep/InterviewPrep.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Interview Prep</span>
+        </a>
+        <a href="../learner-profile/LearnerProfile.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile</span>
+        </a>
+        <a href="../feedback/Feedback.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">feedback</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Feedback</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <main class="max-w-5xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Learner Profile &amp; Settings</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Synced with <code class="font-mono text-mono-sm text-primary">GET / PATCH /api/v1/profile</code> &amp; Clerk identity
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" onclick="setProfileState(&#39;idle&#39;)" class="px-3 py-1.5 rounded-full font-label text-label-sm bg-surface-container-low text-on-surface-variant">Default</button>
+          <button type="button" onclick="setProfileState(&#39;saved&#39;)" class="px-3 py-1.5 rounded-full font-label text-label-sm bg-success-container text-on-success-container">Save feedback</button>
+          <button type="button" onclick="setProfileState(&#39;error&#39;)" class="px-3 py-1.5 rounded-full font-label text-label-sm bg-error-container text-on-error-container">Validation error</button>
+        </div>
+      </header>
+
+      <!-- Clerk Identity & Completion Card -->
+      <section class="rounded-xl bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-headline-md shadow-sm">AM</div>
+          <div>
+            <div class="flex items-center gap-gutter-sm">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Aarav Mehta</h2>
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-primary-95 text-primary font-label text-label-sm">Clerk Verified</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">@aarav.mehta • aarav.mehta@iitb-prep.edu</p>
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-xs min-w-[220px]">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Profile completion</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">82%</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-surface-container overflow-hidden">
+            <div class="h-full w-[82%] rounded-full bg-primary"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Save / Validation Feedback -->
+      <div id="profile-saved" hidden role="status" class="rounded-lg bg-success-container/80 border border-success/40 px-gutter-lg py-3 flex items-center gap-gutter-sm text-on-success-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Profile updated via PATCH /api/v1/profile. Completion is now 88%.</span>
+      </div>
+
+      <div id="profile-error" hidden role="alert" class="rounded-lg bg-error-container/80 border border-error/40 px-gutter-lg py-3 flex items-center gap-gutter-sm text-on-error-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">error</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Phone number must be a valid 10-digit number and graduation year must be between 2020 and 2032.</span>
+      </div>
+
+      <!-- Editable Profile Form -->
+      <form class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-xl border border-outline-variant/70 p-gutter-xl shadow-sm flex flex-col gap-gutter-lg" onsubmit="event.preventDefault(); setProfileState(&#39;saved&#39;);">
+        <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface border-b border-outline-variant/50 pb-gutter-sm">Personal &amp; Academic Details</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Full name</span>
+            <input type="text" value="Aarav Mehta" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Username</span>
+            <input type="text" value="aarav.mehta" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Phone number</span>
+            <input type="tel" value="+91 98204 51920" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">College</span>
+            <input type="text" value="NIT Surathkal" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Course</span>
+            <input type="text" value="B.Tech" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Branch</span>
+            <input type="text" value="Computer Science &amp; Engineering" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Current Year</span>
+            <select class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option selected>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Graduation Year</span>
+            <input type="number" value="2027" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Skill level</span>
+            <select class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+              <option>Beginner</option>
+              <option selected>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </label>
+        </div>
+
+        <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface border-b border-outline-variant/50 pb-gutter-sm pt-gutter-sm">Skills &amp; Career Goals</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Skills</span>
+            <input type="text" value="Operating Systems, DBMS, Distributed Systems" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Programming languages</span>
+            <input type="text" value="C++, Python, TypeScript, SQL" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Interests</span>
+            <input type="text" value="Systems Engineering, Query Optimization" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Preferred job role</span>
+            <input type="text" value="Backend / Systems Software Engineer" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Career goal</span>
+            <input type="text" value="GATE CS Top 500 &amp; Backend SDE-1" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Target companies</span>
+            <input type="text" value="Google, Atlassian, Databricks" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Learning goals</span>
+          <textarea rows="2" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">Complete 400 GATE CS MCQs with 85%+ accuracy and master OS concurrency &amp; indexing.</textarea>
+        </label>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant/50">
+          <button type="submit" class="px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary shadow-sm hover:bg-primary-container font-label text-label-lg">Save profile</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    function setProfileState(state) {
+      document.getElementById('profile-saved').hidden = state !== 'saved';
+      document.getElementById('profile-error').hidden = state !== 'error';
+    }
+  </script>
+
+
+</body></html>

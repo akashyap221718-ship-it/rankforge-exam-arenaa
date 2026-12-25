@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Question Form — RankForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A14B4',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4338CA',
+        'on-primary-container': '#C1BEFF',
+        'primary-95': '#F2EFFF',
+        'primary-90': '#E3DFFF',
+        'primary-80': '#C3C0FF',
+        'secondary': '#0051D5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#316BF3',
+        'on-secondary-container': '#FEFCFF',
+        'secondary-95': '#EEF0FF',
+        'secondary-90': '#DBE1FF',
+        'tertiary': '#5C2F00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7D4200',
+        'on-tertiary-container': '#FFB477',
+        'tertiary-60': '#D97707',
+        'tertiary-95': '#FFEDE3',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#464554',
+        'outline': '#777586',
+        'outline-variant': '#C7C4D7',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#C3C0FF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#85F8C4',
+        'on-success-container': '#002114',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-primary-95 via-surface to-secondary-95 text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Desktop Sidebar -->
+  <aside class="w-64 shrink-0 hidden lg:flex flex-col justify-between bg-surface-container-lowest/75 backdrop-blur-xl border-r border-outline-variant/60 p-gutter-lg min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">RankForge</span>
+      </a>
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Main navigation">
+        <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="../practice-library/PracticeLibrary.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Practice</span>
+        </a>
+        <div class="pt-gutter-md mt-gutter-md border-t border-outline-variant/60 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary px-3">Admin Area (Clerk Role)</span>
+          <a href="../admin-question-bank/AdminQuestionBank.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Question Admin</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <main class="max-w-4xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <a href="../admin-question-bank/AdminQuestionBank.html" class="inline-flex items-center gap-1 text-label-md text-primary hover:underline mb-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Question Bank</span>
+          </a>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Create / Edit MCQ Question</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Requires admin Clerk role or allowlisted admin user • <code class="font-mono text-mono-sm">POST /api/v1/questions/admin</code> / <code class="font-mono text-mono-sm">PATCH /api/v1/questions/admin/:id</code>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" onclick="setFormFeedback(&#39;none&#39;)" class="px-3 py-1.5 rounded-full font-label text-label-sm bg-surface-container-low text-on-surface-variant">Default</button>
+          <button type="button" onclick="setFormFeedback(&#39;validation&#39;)" class="px-3 py-1.5 rounded-full font-label text-label-sm bg-error-container text-on-error-container">Validation error</button>
+          <button type="button" onclick="setFormFeedback(&#39;success&#39;)" class="px-3 py-1.5 rounded-full font-label text-label-sm bg-success-container text-on-success-container">Save success</button>
+        </div>
+      </header>
+
+      <!-- Save Success / Request Error Banners -->
+      <div id="form-success" hidden role="status" class="rounded-lg bg-success-container/80 border border-success/40 px-gutter-lg py-3 flex items-center justify-between text-on-success-container">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Question saved to MongoDB (ID: 676a9f12c4e81b0012a4091e).</span>
+        </div>
+      </div>
+
+      <div id="form-error" hidden role="alert" class="rounded-lg bg-error-container/80 border border-error/40 px-gutter-lg py-3 flex items-center gap-gutter-sm text-on-error-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">error</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Please fix the highlighted validation errors before saving.</span>
+      </div>
+
+      <form class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-xl border border-outline-variant/70 p-gutter-xl shadow-sm flex flex-col gap-gutter-lg" onsubmit="event.preventDefault(); setFormFeedback(&#39;success&#39;);">
+        <!-- Required Metadata -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Subject *</span>
+            <input type="text" value="Operating Systems" required class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Topic *</span>
+            <input type="text" value="Virtual Memory" required class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Difficulty * (Type: MCQ)</span>
+            <select class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+              <option>Easy</option>
+              <option selected>Medium</option>
+              <option>Hard</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Question Prompt *</span>
+          <textarea rows="3" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">Which page replacement policy can exhibit Belady&#39;s anomaly when allocating additional physical memory frames to a process?</textarea>
+        </label>
+
+        <!-- 2–8 Editable Options + Single Correct Answer Index -->
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">MCQ Options (2–8) &amp; Correct Answer Index *</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Select exactly one correct option</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <input type="radio" name="correctIdx" value="0" aria-label="Mark option 0 correct" class="text-primary focus:ring-primary">
+              <span class="font-mono text-mono-sm text-on-surface-variant w-6">0</span>
+              <input type="text" value="Least Recently Used (LRU)" class="flex-1 rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <input type="radio" name="correctIdx" value="1" checked aria-label="Mark option 1 correct" class="text-primary focus:ring-primary">
+              <span class="font-mono text-mono-sm text-on-surface-variant w-6">1</span>
+              <input type="text" value="First-In, First-Out (FIFO)" class="flex-1 rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <input type="radio" name="correctIdx" value="2" aria-label="Mark option 2 correct" class="text-primary focus:ring-primary">
+              <span class="font-mono text-mono-sm text-on-surface-variant w-6">2</span>
+              <input type="text" value="Optimal Page Replacement (OPT)" class="flex-1 rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <input type="radio" name="correctIdx" value="3" aria-label="Mark option 3 correct" class="text-primary focus:ring-primary">
+              <span class="font-mono text-mono-sm text-on-surface-variant w-6">3</span>
+              <input type="text" value="Most Frequently Used with Stack Property" class="flex-1 rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+            </div>
+          </div>
+
+          <p id="index-validation-msg" hidden role="alert" data-design-text-token="body-sm" class="font-body text-body-sm text-error">
+            Answer index (4) does not match any of the 4 configured options (valid range: 0–3).
+          </p>
+        </section>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Explanation *</span>
+          <textarea rows="3" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">FIFO does not satisfy the stack inclusion property, so increasing frame count can increase page faults.</textarea>
+        </label>
+
+        <!-- Optional Fields -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-gutter-md pt-gutter-sm border-t border-outline-variant/50">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Tags</span>
+            <input type="text" value="paging, fifo" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Exam</span>
+            <input type="text" value="GATE CS" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Year</span>
+            <input type="number" value="2024" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Marks</span>
+            <input type="number" value="2" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums">
+          </label>
+        </div>
+
+        <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+          <input type="checkbox" checked class="rounded text-primary focus:ring-primary">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Published (visible in learner Practice Library)</span>
+        </label>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline-variant/50">
+          <a href="../admin-question-bank/AdminQuestionBank.html" class="px-gutter-lg py-2.5 rounded-md bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">Cancel</a>
+          <button type="submit" class="px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary shadow-sm hover:bg-primary-container font-label text-label-lg">Save question</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    function setFormFeedback(state) {
+      document.getElementById('form-success').hidden = state !== 'success';
+      document.getElementById('form-error').hidden = state !== 'validation';
+      document.getElementById('index-validation-msg').hidden = state !== 'validation';
+    }
+  </script>
+
+
+</body></html>

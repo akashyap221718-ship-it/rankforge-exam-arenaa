@@ -1,10 +1,10 @@
 ---
-name: Confirmed RankForge publishing URL
-description: The user resolved a mismatch between the supplied RankForge URL and this workspace's deployment.
+name: RankForge deployment target
+description: Current deployment is moving away from the former Replit workspace.
 ---
 
-The user confirmed the intended publishing target is the current workspace's RankForge URL ending in `akashyap1989282.replit.app`, not the alternative URL ending in `akashyap221718.replit.app`.
+The user requested a Vercel frontend and a separately hosted Node.js API (such as Render), rather than the former Replit deployment.
 
-**Why:** The supplied link differed from the deployment associated with this workspace; the user explicitly selected the current workspace URL to avoid publishing to the wrong project.
+**Why:** The deployment architecture has changed to a standalone React/Vite client and Express server.
 
-**How to apply:** Verify the current deployment metadata before publishing and use the workspace's confirmed URL. Do not assume the other URL belongs to this workspace.
+**How to apply:** Use Vercel for the client and a persistent Node.js host for the API; configure their URLs and environment variables independently.

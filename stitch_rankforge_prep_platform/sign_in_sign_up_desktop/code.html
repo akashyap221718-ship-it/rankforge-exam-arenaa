@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign-In &amp; Sign-Up — RankForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A14B4',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4338CA',
+        'on-primary-container': '#C1BEFF',
+        'primary-95': '#F2EFFF',
+        'primary-90': '#E3DFFF',
+        'primary-80': '#C3C0FF',
+        'secondary': '#0051D5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#316BF3',
+        'on-secondary-container': '#FEFCFF',
+        'secondary-95': '#EEF0FF',
+        'secondary-90': '#DBE1FF',
+        'tertiary': '#5C2F00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7D4200',
+        'on-tertiary-container': '#FFB477',
+        'tertiary-60': '#D97707',
+        'tertiary-95': '#FFEDE3',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#464554',
+        'outline': '#777586',
+        'outline-variant': '#C7C4D7',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#C3C0FF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#85F8C4',
+        'on-success-container': '#002114',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-primary-95 via-surface to-secondary-95 text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top prototype bar -->
+  <header class="w-full border-b border-outline-variant/50 bg-surface-container-lowest/70 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">RankForge</span>
+      </div>
+
+      <!-- Auth view state switcher for prototype inspection -->
+      <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Auth entry state">
+        <button type="button" onclick="setAuthState(&#39;signin&#39;)" id="btn-state-signin" class="px-3 py-1.5 rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change">Sign In</button>
+        <button type="button" onclick="setAuthState(&#39;signup&#39;)" id="btn-state-signup" class="px-3 py-1.5 rounded-full font-label text-label-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Sign Up</button>
+        <button type="button" onclick="setAuthState(&#39;loading&#39;)" id="btn-state-loading" class="px-3 py-1.5 rounded-full font-label text-label-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Loading</button>
+        <button type="button" onclick="setAuthState(&#39;signedout&#39;)" id="btn-state-signedout" class="px-3 py-1.5 rounded-full font-label text-label-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Signed-out Banner</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+    <!-- Welcome panel -->
+    <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+      <div class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/60">
+        <span class="material-symbols-outlined text-[16px] text-tertiary-60" aria-hidden="true">workspace_premium</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Exam Prep &amp; Learner Progress Platform</span>
+      </div>
+
+      <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface text-balance">
+        Sharpen core engineering concepts with structured MCQ practice.
+      </h1>
+
+      <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+        Track subject-wise accuracy, maintain your daily practice streak, browse curated engineering materials, and prepare for technical interviews in one focused workspace.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm">
+        <article class="rounded-lg bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">quiz</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Targeted MCQs</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Filter by subject, topic, exam, and year with instant explanations.</p>
+        </article>
+        <article class="rounded-lg bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span class="material-symbols-outlined text-tertiary-60 text-[22px]" aria-hidden="true">local_fire_department</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">365-Day Streak</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Measure focus minutes, rating growth, and daily consistency.</p>
+        </article>
+        <article class="rounded-lg bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">menu_book</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Prep Library</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Branch-filtered notes and role-based interview answer guides.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Clerk hosted / component slot -->
+    <section class="lg:col-span-5">
+      <div class="rounded-xl bg-surface-container-lowest/85 backdrop-blur-xl border border-outline-variant/70 p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+
+        <!-- Signed-out notice -->
+        <div id="signedout-banner" hidden role="status" class="rounded-md bg-warning-container text-on-warning-container px-gutter-md py-3 flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md">You have been signed out</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Your Clerk session ended safely. Sign in again to resume your practice streak.</span>
+          </div>
+        </div>
+
+        <!-- Loading state -->
+        <div id="panel-loading" hidden class="py-10 flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-10 h-10 rounded-full border-4 border-primary-90 border-t-primary animate-spin" aria-hidden="true"></div>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Initializing Clerk authentication...</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Verifying session and syncing learner profile via <code class="font-mono text-mono-sm">/api/v1/profile</code></p>
+        </div>
+
+        <!-- Sign-In / Sign-Up Clerk Component Container -->
+        <div id="panel-auth" class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant/50 pb-gutter-md">
+            <div>
+              <h2 id="auth-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Sign in to RankForge</h2>
+              <p id="auth-subheading" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Powered by Clerk hosted &amp; drop-in components</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-primary-95 text-primary border border-primary/20">Clerk Auth</span>
+          </div>
+
+          <!-- Drop-in Clerk component mount area -->
+          <div class="rounded-lg bg-surface-container-low/70 border border-dashed border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Hosted Component Mount</span>
+              <span data-design-text-token="mono-sm" id="clerk-tag" class="font-mono text-mono-sm text-secondary">&lt;SignIn /&gt;</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <button type="button" class="w-full py-2.5 px-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md flex items-center justify-center gap-gutter-sm hover:bg-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">passkey</span>
+                <span data-design-text-token="label-md">Continue with Google / SSO</span>
+              </button>
+
+              <div class="flex items-center gap-gutter-sm py-1">
+                <div class="h-px flex-1 bg-outline-variant/60"></div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">or email link</span>
+                <div class="h-px flex-1 bg-outline-variant/60"></div>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email address</span>
+                <input type="email" placeholder="aarav.mehta@iitb-prep.edu" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-2 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <div id="signup-extra" hidden>
+                <label class="flex flex-col gap-gutter-xs mt-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Username</span>
+                  <input type="text" placeholder="aarav.mehta" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-2 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </label>
+              </div>
+            </div>
+
+            <a href="../learner-dashboard/LearnerDashboard.html" id="auth-cta" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary shadow-sm hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg" id="auth-cta-label">Continue to Dashboard</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="flex items-center justify-between text-body-sm text-on-surface-variant pt-gutter-xs">
+            <span data-design-text-token="body-sm" id="auth-switch-text">New to RankForge?</span>
+            <button type="button" onclick="toggleSignMode()" id="auth-switch-btn" class="font-label text-label-md text-primary hover:underline">Create an account</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var currentMode = 'signin';
+    function setAuthState(state) {
+      var loading = document.getElementById('panel-loading');
+      var auth = document.getElementById('panel-auth');
+      var banner = document.getElementById('signedout-banner');
+      var extra = document.getElementById('signup-extra');
+      var heading = document.getElementById('auth-heading');
+      var tag = document.getElementById('clerk-tag');
+      var ctaLabel = document.getElementById('auth-cta-label');
+      var switchText = document.getElementById('auth-switch-text');
+      var switchBtn = document.getElementById('auth-switch-btn');
+
+      ['signin', 'signup', 'loading', 'signedout'].forEach(function (id) {
+        var btn = document.getElementById('btn-state-' + id);
+        if (id === state) {
+          btn.className = 'px-3 py-1.5 rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-full font-label text-label-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors duration-state-change';
+        }
+      });
+
+      banner.hidden = state !== 'signedout';
+      loading.hidden = state !== 'loading';
+      auth.hidden = state === 'loading';
+
+      if (state === 'signup') {
+        currentMode = 'signup';
+        heading.textContent = 'Create your RankForge account';
+        tag.textContent = '<SignUp />';
+        extra.hidden = false;
+        ctaLabel.textContent = 'Create account & Enter';
+        switchText.textContent = 'Already have an account?';
+        switchBtn.textContent = 'Sign in';
+      } else {
+        currentMode = 'signin';
+        heading.textContent = 'Sign in to RankForge';
+        tag.textContent = '<SignIn />';
+        extra.hidden = true;
+        ctaLabel.textContent = 'Continue to Dashboard';
+        switchText.textContent = 'New to RankForge?';
+        switchBtn.textContent = 'Create an account';
+      }
+    }
+    function toggleSignMode() {
+      setAuthState(currentMode === 'signin' ? 'signup' : 'signin');
+    }
+  </script>
+
+
+</body></html>
