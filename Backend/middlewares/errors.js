@@ -4,6 +4,9 @@ export function notFound(req, res) {
 
 export function errorHandler(error, _req, res, _next) {
   if (res.headersSent) return;
+  if (Number.isInteger(error?.status) && error.status >= 400 && error.status <= 599 && typeof error.message === "string") {
+    return res.status(error.status).json({ error: error.message });
+  }
   if (error?.name === "ValidationError") {
     return res.status(400).json({ error: "Database validation failed", details: error.message });
   }

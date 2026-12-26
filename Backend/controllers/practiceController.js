@@ -3,6 +3,8 @@ import { LearnerProfile } from "../models/LearnerProfile.js";
 import { LearnerStats } from "../models/LearnerStats.js";
 import { PracticeAttempt } from "../models/PracticeAttempt.js";
 import { Question } from "../models/Question.js";
+import { CodingAttempt } from "../models/CodingAttempt.js";
+import { CodingProblem } from "../models/CodingProblem.js";
 
 const DAY_MS = 86_400_000;
 const dateKey = (date) => date.toISOString().slice(0, 10);
@@ -68,27 +70,37 @@ export async function submitAttempt(req, res) {
 }
 
 export async function getProgress(req, res) {
-  const [questions, attempts, stats] = await Promise.all([
+  const [questions, attempts, codingProblems, codingAttempts, stats] = await Promise.all([
     Question.find({ published: true }).select("_id subject").lean(),
     PracticeAttempt.find({ userId: req.userId }).select("questionId correct").lean(),
+    CodingProblem.find({ published: true }).select("slug subject").lean(),
+    CodingAttempt.find({ userId: req.userId }).select("problemSlug status").lean(),
     LearnerStats.findOne({ userId: req.userId }).lean(),
   ]);
-  const subjectById = new Map(questions.map((question) => [String(question._id), question.subject]));
+  const subjectByQuestionId = new Map(questions.map((question) => [String(question._id), question.subject]));
+  const subjectByCodingSlug = new Map(codingProblems.map((problem) => [problem.slug, problem.subject]));
   const totals = new Map();
   const attempted = new Map();
   const solved = new Map();
   for (const question of questions) totals.set(question.subject, (totals.get(question.subject) || 0) + 1);
-  for (const attempt of attempts) {
-    const subject = subjectById.get(String(attempt.questionId));
-    if (!subject) continue;
+  for (const problem of codingProblems) totals.set(problem.subject, (totals.get(problem.subject) || 0) + 1);
+  const addAttempt = (subject, key, isSolved) => {
+    if (!subject) return;
     const attemptedIds = attempted.get(subject) || new Set();
-    attemptedIds.add(String(attempt.questionId));
+    attemptedIds.add(key);
     attempted.set(subject, attemptedIds);
-    if (attempt.correct) {
+    if (isSolved) {
       const solvedIds = solved.get(subject) || new Set();
-      solvedIds.add(String(attempt.questionId));
+      solvedIds.add(key);
       solved.set(subject, solvedIds);
     }
+  };
+  for (const attempt of attempts) {
+    const id = String(attempt.questionId);
+    addAttempt(subjectByQuestionId.get(id), `mcq:${id}`, attempt.correct);
+  }
+  for (const attempt of codingAttempts) {
+    addAttempt(subjectByCodingSlug.get(attempt.problemSlug), `coding:${attempt.problemSlug}`, attempt.status === "accepted");
   }
   const subjects = [...totals].map(([subject, total]) => ({
     subject,
@@ -109,10 +121,16 @@ export async function getProgress(req, res) {
 }
 
 export async function getRecentActivity(req, res) {
-  const rows = await PracticeAttempt.find({ userId: req.userId })
-    .sort({ createdAt: -1 }).limit(20).populate("questionId", "subject topic prompt").lean();
-  res.json(rows.map((row) => ({
+  const [mcqRows, codingRows] = await Promise.all([
+    PracticeAttempt.find({ userId: req.userId }).sort({ createdAt: -1 }).limit(20)
+      .populate("questionId", "subject topic prompt").lean(),
+    CodingAttempt.find({ userId: req.userId }).sort({ createdAt: -1 }).limit(20).lean(),
+  ]);
+  const problemBySlug = new Map((await CodingProblem.find({ slug: { $in: codingRows.map((row) => row.problemSlug) } })
+    .select("slug number title subject topics").lean()).map((problem) => [problem.slug, problem]));
+  const activity = mcqRows.map((row) => ({
     id: row._id,
+    kind: "mcq",
     questionId: row.questionId?._id,
     subject: row.questionId?.subject || "Deleted question",
     topic: row.questionId?.topic || null,
@@ -121,15 +139,38 @@ export async function getRecentActivity(req, res) {
     points: row.points,
     secondsSpent: row.secondsSpent,
     createdAt: row.createdAt,
-  })));
+  }));
+  for (const row of codingRows) {
+    const problem = problemBySlug.get(row.problemSlug);
+    activity.push({
+      id: row._id,
+      kind: "coding",
+      problemSlug: row.problemSlug,
+      subject: problem?.subject || "Coding practice",
+      topic: problem?.topics?.[0] || "Coding Arena",
+      prompt: problem ? `${problem.number}. ${problem.title}` : row.problemSlug,
+      correct: row.status === "accepted",
+      points: 0,
+      passedTests: row.passedTests,
+      totalTests: row.totalTests,
+      languageName: row.languageName,
+      createdAt: row.createdAt,
+    });
+  }
+  activity.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  res.json(activity.slice(0, 20));
 }
 
 export async function getActivityCalendar(req, res) {
   const today = new Date();
   const end = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
   const start = end - 364 * DAY_MS;
-  const rows = await PracticeAttempt.find({ userId: req.userId, createdAt: { $gte: new Date(start), $lt: new Date(end + DAY_MS) } })
-    .select("createdAt").lean();
+  const range = { userId: req.userId, createdAt: { $gte: new Date(start), $lt: new Date(end + DAY_MS) } };
+  const [mcqRows, codingRows] = await Promise.all([
+    PracticeAttempt.find(range).select("createdAt").lean(),
+    CodingAttempt.find(range).select("createdAt").lean(),
+  ]);
+  const rows = [...mcqRows, ...codingRows];
   const counts = new Map();
   for (const row of rows) {
     const key = dateKey(row.createdAt);

@@ -1,0 +1,20 @@
+import { Router } from "express";
+import { createCodingProblem, deleteCodingProblem, getAdminCodingProblem, getCodingProblem, listAdminCodingProblems, listCodingLanguages, listCodingProblems, runCodingSamples, submitCodingSolution, updateCodingProblem } from "../controllers/codingController.js";
+import { requireAdmin, requireAuth, requireCsrf } from "../middlewares/auth.js";
+import { validate } from "../middlewares/validate.js";
+import { codingProblemSchema, codingProblemUpdateSchema, paginationSchema } from "../configuration/validation.js";
+
+const router = Router();
+router.use(requireAuth);
+router.get("/languages", listCodingLanguages);
+router.get("/problems", listCodingProblems);
+router.get("/problems/:id", getCodingProblem);
+router.use(requireCsrf);
+router.post("/problems/:id/run", runCodingSamples);
+router.post("/problems/:id/submit", submitCodingSolution);
+router.get("/admin", requireAdmin, validate(paginationSchema, "query"), listAdminCodingProblems);
+router.post("/admin", requireAdmin, validate(codingProblemSchema), createCodingProblem);
+router.get("/admin/:id", requireAdmin, getAdminCodingProblem);
+router.patch("/admin/:id", requireAdmin, validate(codingProblemUpdateSchema), updateCodingProblem);
+router.delete("/admin/:id", requireAdmin, deleteCodingProblem);
+export default router;

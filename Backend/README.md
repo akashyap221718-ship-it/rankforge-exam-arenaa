@@ -44,6 +44,20 @@ All endpoints are under `/api/v1`.
 | GET | `/materials/interview/roles` | Public | Interview roles, categories, and question counts |
 | GET | `/materials/interview/questions` | Public | Interview questions; optional exact `role` filter |
 | POST | `/feedback` | Signed in | Save feedback with status `New` |
+| GET | `/coding/problems` | Signed in | List published MongoDB coding challenges; optional `search`, `difficulty`, `status`, and `topic` filters |
+| GET | `/coding/languages` | Signed in | List language runtimes supported by the configured Piston service |
+| GET | `/coding/problems/:id` | Signed in | Read a challenge and the learner's latest saved submission |
+| POST | `/coding/problems/:id/run` | Signed in + CSRF | Run visible sample cases |
+| POST | `/coding/problems/:id/submit` | Signed in + CSRF | Run sample and hidden cases and save the submission |
+| GET | `/coding/admin` | Admin | Filter and paginate coding problems |
+| POST | `/coding/admin` | Admin + CSRF | Create a coding problem |
+| GET | `/coding/admin/:id` | Admin | Read a coding problem for editing |
+| PATCH | `/coding/admin/:id` | Admin + CSRF | Update a coding problem |
+| DELETE | `/coding/admin/:id` | Admin + CSRF | Delete a coding problem |
+
+Coding problems use only the `CodingProblem` MongoDB collection; no coding problems are seeded. Create one with the admin form or `POST /coding/admin`. The request body example is in [`examples/coding-problem.create.json`](examples/coding-problem.create.json). To list learner-visible problems, call `GET /coding/problems`; this returns the stored published problems in `items`. Configure each challenge's `languageConfigs` array with Piston `language`, `version`, display `name`, `starterCode`, and that language's `harness`. The admin form shows runtimes returned by `GET /coding/languages`. Run and submit requests send the selected `language` and `version`; the backend accepts only configurations saved for that challenge. Configure a self-hosted Piston service with `PISTON_URL`. The backend defaults to `http://127.0.0.1:2000`; when services run in different containers, set `PISTON_URL` to the Piston service name on their private network. The public Piston API is no longer freely available; self-hosting removes per-request provider charges but still requires a machine to run the sandbox. Keep Piston private behind the backend.
+
+`POST /coding/problems/:id/run` is a temporary sample run: it returns sample-case results and does not create a `CodingAttempt`. `POST /coding/problems/:id/submit` runs visible plus hidden cases and stores the submitted code, language, outcome, and test counts in MongoDB.
 
 ### Question form fields
 

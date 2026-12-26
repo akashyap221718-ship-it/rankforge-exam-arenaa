@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Arena — RankForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A14B4',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4338CA',
+        'on-primary-container': '#C1BEFF',
+        'primary-95': '#F2EFFF',
+        'primary-90': '#E3DFFF',
+        'primary-80': '#C3C0FF',
+        'secondary': '#0051D5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#316BF3',
+        'on-secondary-container': '#FEFCFF',
+        'secondary-95': '#EEF0FF',
+        'secondary-90': '#DBE1FF',
+        'tertiary': '#5C2F00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7D4200',
+        'on-tertiary-container': '#FFB477',
+        'tertiary-60': '#D97707',
+        'tertiary-95': '#FFEDE3',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#464554',
+        'outline': '#777586',
+        'outline-variant': '#C7C4D7',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#C3C0FF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#85F8C4',
+        'on-success-container': '#002114',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-primary-95 via-surface to-secondary-95 text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Desktop Sidebar -->
+  <aside class="w-64 shrink-0 hidden lg:flex flex-col justify-between bg-surface-container-lowest/75 backdrop-blur-xl border-r border-outline-variant/60 p-gutter-lg min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">RankForge</span>
+      </a>
+
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Main navigation">
+        <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="../practice-library/PracticeLibrary.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Practice</span>
+        </a>
+        <a href="../coding-arena-list/CodingArenaList.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">code</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Coding Arena</span>
+        </a>
+        <a href="../leaderboard/Leaderboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Progress / Leaderboard</span>
+        </a>
+        <a href="../engineering-materials/EngineeringMaterials.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">Engineering Materials</span>
+        </a>
+        <a href="../interview-prep/InterviewPrep.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Interview Prep</span>
+        </a>
+        <a href="../learner-profile/LearnerProfile.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile</span>
+        </a>
+        <a href="../feedback/Feedback.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">feedback</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Feedback</span>
+        </a>
+
+        <div class="pt-gutter-md mt-gutter-md border-t border-outline-variant/60 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-3">Admin Area</span>
+          <a href="../admin-question-bank/AdminQuestionBank.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Question Admin</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-variant/60">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-primary-90 text-primary flex items-center justify-center font-label text-label-md">AM</div>
+        <div class="min-w-0 flex-1">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Aarav Mehta</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">@aarav.mehta</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <main class="max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+
+      <!-- Coding Arena Top Bar -->
+      <header class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 px-gutter-lg py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="../coding-arena-list/CodingArenaList.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Problem List</span>
+          </a>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Coding Arena</h1>
+          <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ID: 676b2c84e91f300018c2104a</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">timer</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">08:42</span>
+          </div>
+          <select aria-label="Select programming language" class="rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <option>Python 3.12</option>
+            <option>C++20</option>
+            <option>TypeScript</option>
+            <option>Java 21</option>
+          </select>
+          <button type="button" onclick="runArenaTests()" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">play_arrow</span>
+            <span>Run sample tests</span>
+          </button>
+          <button type="button" onclick="submitArenaSolution()" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md bg-primary text-on-primary shadow-sm hover:bg-primary-container font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span>Submit solution</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Split-Pane Coding Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+
+        <!-- Left Pane: Problem Description -->
+        <section class="lg:col-span-5 rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs border-b border-outline-variant/50 pb-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">146. LRU Cache with O(1) Operations</h2>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-95 text-primary font-label text-label-sm">Data Structures</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-secondary-95 text-secondary font-label text-label-sm">Hash Map</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Doubly Linked List</span>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+            Design a data structure that follows the constraints of a Least Recently Used (LRU) cache. Both <code class="font-mono text-mono-sm text-primary">get(key)</code> and <code class="font-mono text-mono-sm text-primary">put(key, value)</code> must run in <strong>O(1)</strong> average time complexity.
+          </p>
+
+          <div class="rounded-md bg-surface-container-low/80 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Example 1</span>
+            <pre class="font-mono text-mono-sm text-on-surface-variant whitespace-pre-wrap">Input:  capacity = 2, ops = [put(1,1), put(2,2), get(1), put(3,3), get(2)]
+Output: [null, null, 1, null, -1]
+Note:   Evicts key 2 when key 3 is inserted.</pre>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Constraints</span>
+            <ul class="list-disc pl-5 font-body text-body-sm text-on-surface-variant flex flex-col gap-1">
+              <li><code class="font-mono text-mono-sm">1 &lt;= capacity &lt;= 3000</code></li>
+              <li><code class="font-mono text-mono-sm">0 &lt;= key &lt;= 10^4</code>, <code class="font-mono text-mono-sm">0 &lt;= value &lt;= 10^5</code></li>
+              <li>At most <code class="font-mono text-mono-sm">2 * 10^5</code> calls will be made to <code class="font-mono text-mono-sm">get</code> and <code class="font-mono text-mono-sm">put</code>.</li>
+            </ul>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-outline-variant/40">
+            <button type="button" onclick="document.getElementById(&#39;arena-hint&#39;).hidden = !document.getElementById(&#39;arena-hint&#39;).hidden" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lightbulb</span>
+              <span>Toggle complexity hint</span>
+            </button>
+            <p id="arena-hint" hidden class="mt-gutter-xs font-body text-body-sm text-on-surface-variant bg-primary-95/70 rounded-md p-3 border border-primary/20">
+              Pair a hash map (<code class="font-mono text-mono-sm">key -&gt; Node</code>) with sentinel head/tail pointers in a doubly linked list so node promotion and eviction never branch on null pointers.
+            </p>
+          </div>
+        </section>
+
+        <!-- Right Pane: Code Editor + Test Case Runner -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+
+          <!-- Editor Card -->
+          <div class="rounded-lg bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant/60 shadow-sm overflow-hidden flex flex-col">
+            <div class="px-gutter-md py-2.5 bg-surface-container-low/90 border-b border-outline-variant/60 flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">solution.py</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Auto-saved locally</span>
+            </div>
+            <div class="p-gutter-md bg-inverse-surface text-inverse-on-surface font-mono text-mono-md leading-relaxed overflow-x-auto flex gap-gutter-md">
+              <div aria-hidden="true" class="select-none text-right text-outline-variant/60 font-mono text-mono-md leading-relaxed tabular-nums">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13</div>
+              <textarea aria-label="Code editor" rows="13" class="w-full bg-transparent border-0 p-0 font-mono text-mono-md text-inverse-on-surface focus:ring-0 resize-none">class Node:
+    def __init__(self, key=0, val=0):
+        self.key, self.val = key, val
+        self.prev = self.next = None
+
+class LRUCache:
+    def __init__(self, capacity: int):
+        self.cap = capacity
+        self.cache = {}
+        self.head, self.tail = Node(), Node()
+        self.head.next, self.tail.prev = self.tail, self.head
+
+    def get(self, key: int) -&gt; int:</textarea>
+            </div>
+          </div>
+
+          <!-- Test Cases, Submission Output & Solution Guide -->
+          <div class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant/50 pb-gutter-sm">
+              <div class="flex items-center gap-gutter-xs" role="tablist" aria-label="Test output and guide tabs">
+                <button type="button" onclick="setArenaTab(&#39;cases&#39;)" id="tab-cases" class="px-3 py-1.5 rounded-md bg-primary-95 text-primary font-label text-label-md">Sample Cases (3)</button>
+                <button type="button" onclick="setArenaTab(&#39;result&#39;)" id="tab-result" class="px-3 py-1.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Submission Result</button>
+                <button type="button" onclick="setArenaTab(&#39;guide&#39;)" id="tab-guide" class="px-3 py-1.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Solution Guide</button>
+              </div>
+              <span id="arena-status-pill" data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">3 / 3 Passed</span>
+            </div>
+
+            <div id="panel-cases" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <div class="rounded-md bg-surface-container-low/80 border border-outline-variant/50 p-3 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface">Case 1</span>
+                  <span class="font-label text-label-sm text-success">Passed</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">cap=2 • get(1)=1</span>
+              </div>
+              <div class="rounded-md bg-surface-container-low/80 border border-outline-variant/50 p-3 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface">Case 2</span>
+                  <span class="font-label text-label-sm text-success">Passed</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">cap=1 • evict(1)</span>
+              </div>
+              <div class="rounded-md bg-surface-container-low/80 border border-outline-variant/50 p-3 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface">Case 3</span>
+                  <span class="font-label text-label-sm text-success">Passed</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">update existing key</span>
+              </div>
+            </div>
+
+            <div id="panel-result" hidden class="rounded-md bg-success-container/60 border border-success/40 p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md text-on-success-container">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
+                <div>
+                  <p class="font-label text-label-lg">Accepted — All 24 test cases passed</p>
+                  <p class="font-mono text-mono-sm tabular-nums">Runtime: 42 ms • Memory: 18.4 MB</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-surface-container-lowest text-success font-label text-label-md tabular-nums">+25 pts • Rating 1,667</span>
+            </div>
+
+            <div id="panel-guide" hidden class="rounded-md bg-surface-container-low/80 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Optimal Approach: Hash Map + Doubly Linked List</span>
+                <span class="font-mono text-mono-sm text-primary">Time: O(1) • Space: O(C)</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Keep a dictionary mapping keys to list nodes for O(1) lookup, and move accessed nodes to the MRU sentinel tail. When capacity is exceeded, evict <code class="font-mono text-mono-sm">head.next</code> in O(1).
+              </p>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function setArenaTab(tab) {
+      ['cases', 'result', 'guide'].forEach(function (t) {
+        document.getElementById('panel-' + t).hidden = t !== tab;
+        document.getElementById('tab-' + t).className = t === tab
+          ? 'px-3 py-1.5 rounded-md bg-primary-95 text-primary font-label text-label-md'
+          : 'px-3 py-1.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-md';
+      });
+    }
+    function runArenaTests() {
+      setArenaTab('cases');
+      document.getElementById('arena-status-pill').textContent = '3 / 3 Passed';
+    }
+    function submitArenaSolution() {
+      setArenaTab('result');
+      document.getElementById('arena-status-pill').textContent = 'Accepted';
+    }
+  </script>
+
+
+</body></html>

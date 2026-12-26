@@ -1,0 +1,506 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Arena List — RankForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A14B4',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4338CA',
+        'on-primary-container': '#C1BEFF',
+        'primary-95': '#F2EFFF',
+        'primary-90': '#E3DFFF',
+        'primary-80': '#C3C0FF',
+        'secondary': '#0051D5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#316BF3',
+        'on-secondary-container': '#FEFCFF',
+        'secondary-95': '#EEF0FF',
+        'secondary-90': '#DBE1FF',
+        'tertiary': '#5C2F00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#7D4200',
+        'on-tertiary-container': '#FFB477',
+        'tertiary-60': '#D97707',
+        'tertiary-95': '#FFEDE3',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E4E0F3',
+        'on-surface-variant': '#464554',
+        'outline': '#777586',
+        'outline-variant': '#C7C4D7',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#C3C0FF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#85F8C4',
+        'on-success-container': '#002114',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-primary-95 via-surface to-secondary-95 text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Desktop Sidebar -->
+  <aside class="w-64 shrink-0 hidden lg:flex flex-col justify-between bg-surface-container-lowest/75 backdrop-blur-xl border-r border-outline-variant/60 p-gutter-lg min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">RankForge</span>
+      </a>
+
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Main navigation">
+        <a href="../learner-dashboard/LearnerDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="../practice-library/PracticeLibrary.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Practice</span>
+        </a>
+        <a href="../coding-arena-list/CodingArenaList.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">code</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Coding Arena</span>
+        </a>
+        <a href="../leaderboard/Leaderboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Progress / Leaderboard</span>
+        </a>
+        <a href="../engineering-materials/EngineeringMaterials.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Engineering Materials</span>
+        </a>
+        <a href="../interview-prep/InterviewPrep.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Interview Prep</span>
+        </a>
+        <a href="../learner-profile/LearnerProfile.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile</span>
+        </a>
+        <a href="../feedback/Feedback.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">feedback</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Feedback</span>
+        </a>
+
+        <div class="pt-gutter-md mt-gutter-md border-t border-outline-variant/60 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-3">Admin Area</span>
+          <a href="../admin-question-bank/AdminQuestionBank.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Question Admin</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-variant/60">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-primary-90 text-primary flex items-center justify-center font-label text-label-md">AM</div>
+        <div class="min-w-0 flex-1">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Aarav Mehta</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">@aarav.mehta</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <main class="max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <header class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Coding Arena List</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Hands-on algorithmic &amp; data-structure challenges with instant test execution.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-sm px-3.5 py-2 rounded-full bg-surface-container-lowest/85 border border-outline-variant/60 shadow-sm">
+            <span class="font-label text-label-sm text-success tabular-nums">19 Solved</span>
+            <span class="text-outline-variant">•</span>
+            <span class="font-label text-label-sm text-warning tabular-nums">6 Attempted</span>
+            <span class="text-outline-variant">•</span>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums">48 Total</span>
+          </div>
+          <a href="../coding-arena/CodingArena.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md bg-primary text-on-primary shadow-sm hover:bg-primary-container font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span>Resume #146</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Search & Filter Glass Toolbar -->
+      <section class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <label class="md:col-span-5 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Search problems</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="arena-search" type="search" oninput="filterProblems()" placeholder="Search by title, number, or topic..." class="w-full rounded-md bg-surface-container-lowest border border-outline-variant pl-10 pr-gutter-md py-2 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+          </label>
+
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Difficulty</span>
+            <select id="arena-diff" onchange="filterProblems()" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option value="all">All</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </label>
+
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Status</span>
+            <select id="arena-status" onchange="filterProblems()" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option value="all">All</option>
+              <option value="Solved">Solved</option>
+              <option value="Attempted">Attempted</option>
+              <option value="Todo">Todo</option>
+            </select>
+          </label>
+
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Topic</span>
+            <select id="arena-topic" onchange="filterProblems()" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option value="all">All Topics</option>
+              <option value="Hash Map">Hash Map</option>
+              <option value="Sliding Window">Sliding Window</option>
+              <option value="Trees &amp; Graphs">Trees &amp; Graphs</option>
+              <option value="Dynamic Programming">Dynamic Programming</option>
+            </select>
+          </label>
+
+          <div class="md:col-span-1 flex items-center justify-end">
+            <button type="button" onclick="resetArenaFilters()" class="w-full px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container transition-colors duration-state-change">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problems Table -->
+      <section class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 shadow-sm overflow-hidden">
+        <div class="px-gutter-lg py-3.5 bg-surface-container-low/80 border-b border-outline-variant/60 flex items-center justify-between">
+          <span id="arena-count" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Showing 6 problems</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Click any problem to open the Coding Arena IDE</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant/60 bg-surface-container-low/40 text-on-surface-variant font-label text-label-sm">
+                <th class="py-3 px-gutter-lg w-28">Status</th>
+                <th class="py-3 px-gutter-md">Problem</th>
+                <th class="py-3 px-gutter-md">Topics</th>
+                <th class="py-3 px-gutter-md w-28">Difficulty</th>
+                <th class="py-3 px-gutter-md w-28 text-right">Acceptance</th>
+                <th class="py-3 px-gutter-lg w-32 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="arena-table-body" class="divide-y divide-outline-variant/40">
+
+              <tr class="arena-row hover:bg-surface-container-low/50 transition-colors duration-state-change" data-title="146. lru cache with o(1) operations" data-diff="Medium" data-status="Attempted" data-topic="Hash Map">
+                <td class="py-4 px-gutter-lg">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">pending</span>
+                    <span>Attempted</span>
+                  </span>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <a href="../coding-arena/CodingArena.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors">146. LRU Cache with O(1) Operations</a>
+                  <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5">ID: 676b2c84e91f300018c2104a</p>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-primary-95 text-primary font-label text-label-sm">Hash Map</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Doubly Linked List</span>
+                  </div>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span>
+                </td>
+                <td class="py-4 px-gutter-md text-right font-mono text-mono-sm text-on-surface-variant tabular-nums">44.8%</td>
+                <td class="py-4 px-gutter-lg text-right">
+                  <a href="../coding-arena/CodingArena.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container">Solve</a>
+                </td>
+              </tr>
+
+              <tr class="arena-row hover:bg-surface-container-low/50 transition-colors duration-state-change" data-title="1. two sum" data-diff="Easy" data-status="Solved" data-topic="Hash Map">
+                <td class="py-4 px-gutter-lg">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span>Solved</span>
+                  </span>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <a href="../coding-arena/CodingArena.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors">1. Two Sum</a>
+                  <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5">ID: 676b2c84e91f300018c21011</p>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-primary-95 text-primary font-label text-label-sm">Hash Map</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Arrays</span>
+                  </div>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Easy</span>
+                </td>
+                <td class="py-4 px-gutter-md text-right font-mono text-mono-sm text-on-surface-variant tabular-nums">53.4%</td>
+                <td class="py-4 px-gutter-lg text-right">
+                  <a href="../coding-arena/CodingArena.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container">Review</a>
+                </td>
+              </tr>
+
+              <tr class="arena-row hover:bg-surface-container-low/50 transition-colors duration-state-change" data-title="3. longest substring without repeating characters" data-diff="Medium" data-status="Solved" data-topic="Sliding Window">
+                <td class="py-4 px-gutter-lg">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span>Solved</span>
+                  </span>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <a href="../coding-arena/CodingArena.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors">3. Longest Substring Without Repeating Characters</a>
+                  <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5">ID: 676b2c84e91f300018c21019</p>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-secondary-95 text-secondary font-label text-label-sm">Sliding Window</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-primary-95 text-primary font-label text-label-sm">Hash Map</span>
+                  </div>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span>
+                </td>
+                <td class="py-4 px-gutter-md text-right font-mono text-mono-sm text-on-surface-variant tabular-nums">35.6%</td>
+                <td class="py-4 px-gutter-lg text-right">
+                  <a href="../coding-arena/CodingArena.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container">Review</a>
+                </td>
+              </tr>
+
+              <tr class="arena-row hover:bg-surface-container-low/50 transition-colors duration-state-change" data-title="207. course schedule" data-diff="Medium" data-status="Todo" data-topic="Trees &amp; Graphs">
+                <td class="py-4 px-gutter-lg">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">radio_button_unchecked</span>
+                    <span>Todo</span>
+                  </span>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <a href="../coding-arena/CodingArena.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors">207. Course Schedule</a>
+                  <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5">ID: 676b2c84e91f300018c21062</p>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-secondary-95 text-secondary font-label text-label-sm">Trees &amp; Graphs</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Topological Sort</span>
+                  </div>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span>
+                </td>
+                <td class="py-4 px-gutter-md text-right font-mono text-mono-sm text-on-surface-variant tabular-nums">47.1%</td>
+                <td class="py-4 px-gutter-lg text-right">
+                  <a href="../coding-arena/CodingArena.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container">Solve</a>
+                </td>
+              </tr>
+
+              <tr class="arena-row hover:bg-surface-container-low/50 transition-colors duration-state-change" data-title="72. edit distance" data-diff="Hard" data-status="Todo" data-topic="Dynamic Programming">
+                <td class="py-4 px-gutter-lg">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">radio_button_unchecked</span>
+                    <span>Todo</span>
+                  </span>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <a href="../coding-arena/CodingArena.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors">72. Edit Distance</a>
+                  <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5">ID: 676b2c84e91f300018c21088</p>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-primary-95 text-primary font-label text-label-sm">Dynamic Programming</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Strings</span>
+                  </div>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Hard</span>
+                </td>
+                <td class="py-4 px-gutter-md text-right font-mono text-mono-sm text-on-surface-variant tabular-nums">56.9%</td>
+                <td class="py-4 px-gutter-lg text-right">
+                  <a href="../coding-arena/CodingArena.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container">Solve</a>
+                </td>
+              </tr>
+
+              <tr class="arena-row hover:bg-surface-container-low/50 transition-colors duration-state-change" data-title="121. best time to buy and sell stock" data-diff="Easy" data-status="Solved" data-topic="Sliding Window">
+                <td class="py-4 px-gutter-lg">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span>Solved</span>
+                  </span>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <a href="../coding-arena/CodingArena.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors">121. Best Time to Buy and Sell Stock</a>
+                  <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5">ID: 676b2c84e91f300018c2109c</p>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-secondary-95 text-secondary font-label text-label-sm">Sliding Window</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Greedy</span>
+                  </div>
+                </td>
+                <td class="py-4 px-gutter-md">
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Easy</span>
+                </td>
+                <td class="py-4 px-gutter-md text-right font-mono text-mono-sm text-on-surface-variant tabular-nums">54.2%</td>
+                <td class="py-4 px-gutter-lg text-right">
+                  <a href="../coding-arena/CodingArena.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container">Review</a>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <div id="arena-empty" hidden class="p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[36px] text-on-surface-variant" aria-hidden="true">search_off</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No coding problems match your filters</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Try clearing your search query or switching difficulty and status filters.</p>
+          <button type="button" onclick="resetArenaFilters()" class="mt-1 px-gutter-md py-2 rounded-md bg-primary text-on-primary font-label text-label-md">Reset filters</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function filterProblems() {
+      const q = document.getElementById('arena-search').value.trim().toLowerCase();
+      const diff = document.getElementById('arena-diff').value;
+      const status = document.getElementById('arena-status').value;
+      const topic = document.getElementById('arena-topic').value;
+      const rows = document.querySelectorAll('.arena-row');
+      let visible = 0;
+
+      rows.forEach((row) => {
+        const title = row.getAttribute('data-title') || '';
+        const rDiff = row.getAttribute('data-diff');
+        const rStatus = row.getAttribute('data-status');
+        const rTopic = row.getAttribute('data-topic');
+        const match = (!q || title.includes(q) || rTopic.toLowerCase().includes(q))
+          && (diff === 'all' || rDiff === diff)
+          && (status === 'all' || rStatus === status)
+          && (topic === 'all' || rTopic === topic);
+        row.hidden = !match;
+        if (match) visible += 1;
+      });
+
+      document.getElementById('arena-count').textContent = `Showing ${visible} problem${visible === 1 ? '' : 's'}`;
+      document.getElementById('arena-empty').hidden = visible > 0;
+    }
+
+    function resetArenaFilters() {
+      document.getElementById('arena-search').value = '';
+      document.getElementById('arena-diff').value = 'all';
+      document.getElementById('arena-status').value = 'all';
+      document.getElementById('arena-topic').value = 'all';
+      filterProblems();
+    }
+  </script>
+
+
+</body></html>
