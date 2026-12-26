@@ -13,6 +13,10 @@ export function createApp(expressModule = express) {
       .map((origin) => origin.trim())
       .filter(Boolean),
   );
+  // FRONTEND_URL is the primary browser origin; CLIENT_ORIGIN can add more.
+  if (process.env.FRONTEND_URL?.trim()) {
+    allowedOrigins.add(new URL(process.env.FRONTEND_URL).origin);
+  }
 
   app.disable("x-powered-by");
   if (process.env.TRUST_PROXY === "true") app.set("trust proxy", 1);

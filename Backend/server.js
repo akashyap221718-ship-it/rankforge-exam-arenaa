@@ -25,7 +25,6 @@ if (!process.env.GOOGLE_CLIENT_ID.endsWith(".apps.googleusercontent.com") || pro
   throw new Error("Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to the OAuth client credentials from Google Cloud Console");
 }
 if (!process.env.GOOGLE_REDIRECT_URI.endsWith("/api/v1/auth/google/callback")) throw new Error("GOOGLE_REDIRECT_URI must end with /api/v1/auth/google/callback");
-if (!allowedOrigins.has(frontendOrigin)) throw new Error("FRONTEND_URL origin must also appear in CLIENT_ORIGIN");
 for (const origin of allowedOrigins) {
   if (new URL(origin).origin !== origin) throw new Error(`CLIENT_ORIGIN entries must be origins without paths: ${origin}`);
 }
