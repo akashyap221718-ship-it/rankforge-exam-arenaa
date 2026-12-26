@@ -1,3 +1,4 @@
+import express from "express";
 import dotenv from "dotenv";
 import { fileURLToPath } from "node:url";
 
@@ -36,7 +37,7 @@ const port = Number(process.env.PORT || 8080);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("PORT must be an integer between 1 and 65535");
 
 await connectDatabase();
-const app = createApp();
+const app = createApp(express);
 const server = app.listen(port, () => console.info(`RankForge API listening on port ${port}`));
 
 let stopping = false;

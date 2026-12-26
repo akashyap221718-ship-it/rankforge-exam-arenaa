@@ -5,8 +5,8 @@ import apiRoutes from "../routes/index.js";
 import { errorHandler, notFound } from "../middlewares/errors.js";
 import { attachAuthSession } from "../middlewares/authSession.js";
 
-export function createApp() {
-  const app = express();
+export function createApp(expressModule = express) {
+  const app = expressModule();
   const allowedOrigins = new Set(
     (process.env.CLIENT_ORIGIN || "")
       .split(",")
@@ -32,7 +32,7 @@ export function createApp() {
       },
     }),
   );
-  app.use(express.json({ limit: "1mb" }));
+  app.use(expressModule.json({ limit: "1mb" }));
   app.use(attachAuthSession);
 
   app.get("/api/v1/healthz", (_req, res) => res.json({ status: "ok" }));
