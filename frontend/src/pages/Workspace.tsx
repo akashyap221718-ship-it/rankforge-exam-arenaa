@@ -3,7 +3,7 @@ import { api, type Profile, type Progress, type Question } from '../lib/api'
 import { CodingArena, CodingProblemList } from './CodingArena'
 import { CodingAdminBank, CodingProblemForm } from './CodingAdmin'
 
-type Props = { token?: string; onSignOut?: () => void; user?: { name: string; email: string; picture: string | null } }
+type Props = { token?: string; isAdmin?: boolean; onSignOut?: () => void; user?: { name: string; email: string; picture: string | null } }
 type Page = 'dashboard'|'practice'|'question'|'coding'|'coding-problem'|'profile'|'materials'|'interview'|'feedback'|'leaderboard'|'admin'|'admin-form'|'coding-admin'|'coding-admin-form'
 const nav: { id: Page; label: string; icon: string }[] = [
   { id:'dashboard',label:'Dashboard',icon:'dashboard' },{ id:'practice',label:'Practice',icon:'quiz' },{ id:'coding',label:'Coding Arena',icon:'code' },{ id:'leaderboard',label:'Leaderboard',icon:'leaderboard' },
@@ -20,6 +20,7 @@ const pathPage = (): Page => {
   const key = path[0] as Page
   return nav.some(x => x.id === key) ? key : 'dashboard'
 }
+const isAdminPage = (page: Page) => ['admin','admin-form','coding-admin','coding-admin-form'].includes(page)
 const go = (path: string) => { history.pushState({}, '', path); window.dispatchEvent(new PopStateEvent('popstate')) }
 const emptyProgress: Progress = { attempted:0,solved:0,rating:1200,points:0,streak:0,accuracy:0,focusMinutes:0,subjects:[] }
 
@@ -36,10 +37,10 @@ function Loading() { return <Panel className="grid min-h-48 place-items-center t
 function Chip({children}:{children:ReactNode}) { return <span className="rounded-full border border-indigo-100 bg-indigo-50/80 px-2.5 py-1 text-xs font-semibold text-indigo-800">{children}</span> }
 function Metric({label,value,icon,sub}:{label:string;value:string|number;icon:string;sub?:string}) { return <Panel className={`min-h-20 p-4 ${label==='Streak'?'border-orange-200 bg-orange-100/75':''}`}><div className="flex items-center gap-2"><span className={`material-symbols-outlined text-sm ${label==='Streak'?'text-amber-900':'text-slate-700'}`}>{icon}</span><p className={`text-xs font-semibold ${label==='Streak'?'text-amber-950':'text-slate-600'}`}>{label}</p></div><p className={`mt-1 font-display text-xl font-bold tabular-nums ${label==='Solved'?'text-emerald-700':label==='Rating'||label==='Points'?'text-indigo-700':label==='Streak'?'text-amber-950':'text-slate-900'}`}>{value}</p>{sub&&<p className="mt-1 text-xs text-slate-500">{sub}</p>}</Panel> }
 
-export default function Workspace({token,onSignOut,user}:Props) {
-  const [page,setPage]=useState<Page>(pathPage),[menu,setMenu]=useState(false)
-  useEffect(()=>{const listener=()=>setPage(pathPage());addEventListener('popstate',listener);return()=>removeEventListener('popstate',listener)},[])
-  const navigate=(p:Page,id?:string)=>{go(p==='question'?`/practice/${id}`:p==='coding-problem'?`/coding/${id}`:p==='coding-admin' ? '/admin/coding' : p==='coding-admin-form' ? (id?`/admin/coding/${id}/edit`:'/admin/coding/new') : p==='admin-form'?(id?`/admin/${id}/edit`:'/admin/new'):`/${p}`);setMenu(false)}
+export default function Workspace({token,isAdmin=false,onSignOut,user}:Props) {
+  const [page,setPage]=useState<Page>(()=>{const requested=pathPage();return !isAdmin&&isAdminPage(requested)?'dashboard':requested}),[menu,setMenu]=useState(false)
+  useEffect(()=>{const syncPage=()=>{const requested=pathPage();if(!isAdmin&&isAdminPage(requested)){history.replaceState({},'','/dashboard');setPage('dashboard');return}setPage(requested)};syncPage();addEventListener('popstate',syncPage);return()=>removeEventListener('popstate',syncPage)},[isAdmin])
+  const navigate=(p:Page,id?:string)=>{if(!isAdmin&&isAdminPage(p)){go('/dashboard');setMenu(false);return}go(p==='question'?`/practice/${id}`:p==='coding-problem'?`/coding/${id}`:p==='coding-admin' ? '/admin/coding' : p==='coding-admin-form' ? (id?`/admin/coding/${id}/edit`:'/admin/coding/new') : p==='admin-form'?(id?`/admin/${id}/edit`:'/admin/new'):`/${p}`);setMenu(false)}
   const codingId=location.pathname.split('/').filter(Boolean).at(-1)||''
   const body=page==='dashboard'?<Dashboard token={token} navigate={navigate}/> : page==='practice'?<Practice token={token} navigate={navigate}/> : page==='question'?<QuestionPage token={token} id={location.pathname.split('/').at(-1)||''} navigate={navigate}/> : page==='coding'?<CodingProblemList token={token} navigate={go}/> : page==='coding-problem'?<CodingArena token={token} problemId={codingId} navigate={go}/> : page==='coding-admin'?<CodingAdminBank token={token} navigate={navigate}/> : page==='coding-admin-form'?<CodingProblemForm token={token} navigate={navigate}/> : page==='profile'?<ProfilePage token={token}/> : page==='materials'?<Materials token={token}/> : page==='interview'?<Interview token={token}/> : page==='feedback'?<FeedbackPage token={token}/> : page==='leaderboard'?<Leaderboard token={token}/> : <Admin token={token} form={page==='admin-form'} navigate={navigate}/>
   if(page==='question') return <main className="min-h-screen px-4 py-6 sm:px-8 md:ml-64 md:py-6">{body}</main>
@@ -52,7 +53,7 @@ export default function Workspace({token,onSignOut,user}:Props) {
     <aside className={`fixed inset-y-0 left-0 z-40 w-64 border-r border-[#c7c4d7]/60 bg-white/75 px-6 pb-4 pt-6 backdrop-blur-2xl transition-transform md:translate-x-0 ${menu?'translate-x-0':'-translate-x-full'}`}>
       <a href="/dashboard" onClick={e=>{e.preventDefault();navigate('dashboard')}} className="mb-8 flex h-9 items-center gap-2 font-display text-xl font-bold"><span className="grid size-9 place-items-center rounded-xl bg-[#2a14b4] text-white"><svg viewBox="0 0 24 24" className="size-5 fill-current"><path d="M13.2 2.7 5.4 13h5.1l-.5 8.3L18.6 11h-5.2l-.2-8.3Z"/></svg></span>RankForge</a>
       <nav className="space-y-1">{nav.filter(item=>item.id!=='admin'&&(page!=='admin-form'||['dashboard','practice'].includes(item.id))).map(item=><button key={item.id} onClick={()=>navigate(item.id)} className={`side-link ${page===item.id||(item.id==='coding'&&page==='coding-problem')?'side-link-active':''}`}><span className="material-symbols-outlined">{item.icon}</span>{item.id==='leaderboard'?'Progress / Leaderboard':item.label}</button>)}</nav>
-      <div className="mt-5 border-t border-indigo-100 pt-3"><p className="mb-1 px-3 text-xs font-semibold text-indigo-700">Admin Area</p><button onClick={()=>navigate(page==='coding-admin'||page==='coding-admin-form'?'coding-admin':'admin')} className={`side-link ${page==='admin'||page==='admin-form'||page==='coding-admin'||page==='coding-admin-form'?'side-link-active':''}`}><span className="material-symbols-outlined">admin_panel_settings</span>Question Admin</button></div>
+      {isAdmin&&<div className="mt-5 border-t border-indigo-100 pt-3"><p className="mb-1 px-3 text-xs font-semibold text-indigo-700">Admin Area</p><button onClick={()=>navigate(page==='coding-admin'||page==='coding-admin-form'?'coding-admin':'admin')} className={`side-link ${isAdminPage(page)?'side-link-active':''}`}><span className="material-symbols-outlined">admin_panel_settings</span>Question Admin</button></div>}
       <div className="absolute inset-x-6 bottom-4 border-t border-indigo-100 pt-3"><div className="flex items-center gap-2"><span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-indigo-100 text-xs font-bold text-indigo-800">{user?.picture?<img src={user.picture} alt="" className="size-full object-cover"/>:initials(user?.name||'Learner')}</span><div className="min-w-0"><p className="truncate text-xs font-semibold">{user?.name||'Learner'}</p><p className="truncate text-[10px] text-slate-500">{user?.email||''}</p></div></div><button onClick={onSignOut} className="mt-2 flex items-center gap-2 px-2 py-1 text-xs font-semibold text-slate-600"><span className="material-symbols-outlined text-base">logout</span>Sign out</button></div>
     </aside>
     {menu&&<button aria-label="Close navigation" onClick={()=>setMenu(false)} className="fixed inset-0 z-30 bg-slate-950/20 md:hidden"/>}

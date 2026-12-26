@@ -1,6 +1,7 @@
 import { createHash, createPublicKey, randomBytes, verify } from "node:crypto";
 import { AuthSession } from "../models/AuthSession.js";
 import { cookieOptions, OAUTH_COOKIE, readCookie, SESSION_COOKIE, sameSecret, sessionIdHash } from "../middlewares/authSession.js";
+import { isAdminEmail } from "../middlewares/auth.js";
 
 const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
@@ -111,9 +112,10 @@ export async function googleCallback(req, res) {
 
 export function getCurrentUser(req, res) {
   res.set("Cache-Control", "no-store");
-  if (!req.authUser || !req.authSession) return res.json({ authenticated: false });
+  if (!req.authUser || !req.authSession) return res.json({ authenticated: false, isAdmin: false });
   res.json({
     authenticated: true,
+    isAdmin: isAdminEmail(req.authUser.email),
     csrfToken: req.authSession.csrfToken,
     user: { id: req.authUser.id, name: req.authUser.name, email: req.authUser.email, picture: req.authUser.picture },
   });

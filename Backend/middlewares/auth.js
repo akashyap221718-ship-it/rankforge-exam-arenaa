@@ -13,8 +13,13 @@ export function requireCsrf(req, res, next) {
   next();
 }
 
-export function requireAdmin(req, res, next) {
+export function isAdminEmail(email) {
+  if (typeof email !== "string" || !email) return false;
   const allowedEmails = new Set((process.env.ADMIN_EMAILS || "").split(",").map((email) => email.trim().toLowerCase()).filter(Boolean));
-  if (req.authUser?.email && allowedEmails.has(req.authUser.email.toLowerCase())) return next();
+  return allowedEmails.has(email.trim().toLowerCase());
+}
+
+export function requireAdmin(req, res, next) {
+  if (isAdminEmail(req.authUser?.email)) return next();
   return res.status(403).json({ error: "Admin access required" });
 }

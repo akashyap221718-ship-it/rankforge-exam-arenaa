@@ -3,7 +3,7 @@ import AuthPage from './pages/AuthPage'
 import Workspace from './pages/Workspace'
 import { api } from './lib/api'
 
-type Session = { authenticated: boolean; csrfToken?: string; user?: { id: string; name: string; email: string; picture: string | null } }
+type Session = { authenticated: boolean; isAdmin?: boolean; csrfToken?: string; user?: { id: string; name: string; email: string; picture: string | null } }
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null)
@@ -20,7 +20,7 @@ export default function App() {
   if (!session) return <main className="grid min-h-screen place-items-center text-slate-600"><span className="size-6 animate-spin rounded-full border-2 border-indigo-200 border-t-indigo-700" aria-label="Loading"/></main>
   if (!session.authenticated) return <AuthPage />
 
-  return <Workspace token={session.csrfToken} user={session.user} onSignOut={async () => {
+  return <Workspace token={session.csrfToken} isAdmin={session.isAdmin === true} user={session.user} onSignOut={async () => {
     try { await api('/auth/logout', session.csrfToken, { method: 'POST' }); setSession({ authenticated: false }); history.replaceState({}, '', '/'); }
     catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not sign out.') }
   }} />
