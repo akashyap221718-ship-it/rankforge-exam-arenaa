@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { PracticeAttempt } from "../models/PracticeAttempt.js";
 import { Question } from "../models/Question.js";
 
 function readFilters(query) {
@@ -31,6 +32,20 @@ async function list(req, res, publishedOnly) {
       .skip((page - 1) * limit).limit(limit).lean(),
     Question.countDocuments(filter),
   ]);
+  if (publishedOnly && items.length) {
+    const attempts = await PracticeAttempt.find({
+      userId: req.userId,
+      questionId: { $in: items.map((item) => item._id) },
+    }).select("questionId correct").lean();
+    const statusByQuestion = new Map();
+    for (const attempt of attempts) {
+      const id = String(attempt.questionId);
+      const current = statusByQuestion.get(id);
+      if (attempt.correct) statusByQuestion.set(id, "solved");
+      else if (!current) statusByQuestion.set(id, "attempted");
+    }
+    for (const item of items) item.practiceStatus = statusByQuestion.get(String(item._id)) || "unattempted";
+  }
   res.json({ items, pagination: { page, limit, total, pages: Math.ceil(total / limit) } });
 }
 
